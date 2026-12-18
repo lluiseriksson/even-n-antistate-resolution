@@ -16,13 +16,13 @@
   pdfauthor={Lluis Eriksson}]{hyperref}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}
 
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\supp}{\operatorname{supp}}
@@ -32,6 +32,7 @@
 \newcommand{\ImPart}{\operatorname{Im}}
 \newcommand{\Hodd}{\mathcal{H}_{\mathrm{odd}}}
 \newcommand{\Heven}{\mathcal{H}_{\mathrm{even}}}
+\newcommand{\Wwit}{\mathcal{W}_4}
 \newcommand{\ket}[1]{\lvert #1 \rangle}
 \newcommand{\bra}[1]{\langle #1 \rvert}
 \newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
@@ -45,12 +46,12 @@
 \maketitle
 
 \begin{abstract}
-We unconditionally disprove Conjecture~1 of Tran, Zuppardo, de Rosier, Knips, Laskowski, Paterek, and Weinfurter (\textit{Phys.\ Rev.\ A} \textbf{95}, 062331, 2017), which conjectured that no genuinely $N$-partite entangled (GME) pure state of an even number $N$ of qubits admits an anti-state (a quantum state, pure or mixed, whose full $N$-body Pauli correlation tensor is the exact negative of that of the pure state). For every even integer $N = m + 1 \ge 4$ and every parameter $b \in (0, 1)$, we consider the one-parameter $S_m$-symmetric GME pure state $\ket{\psi_N(b)} = \sqrt{1-b^2}\,\ket{0^{\otimes m}}\ket{0} + b\,\ket{W_m}\ket{1}$, where $\ket{W_m} = m^{-1/2}\sum_{i=1}^m \ket{e_i}$. Our main results are fourfold.
-First, for every even $N \ge 4$ and every $b \in (0, 1/\sqrt{N}]$, we construct an explicit closed-form mixed anti-state $\bar{\rho}_N(b)$ supported on the $\frac{1}{2}N(N-1)$-dimensional odd-parity shell $V_1 \oplus V_3$; we prove positive semidefiniteness analytically for all even $N \ge 4$ via an exact $S_m$-isotypic block diagonalization, and prove exact cancellation across all $3^N$ full $N$-body Pauli strings. At the rational boundary $b = 1/\sqrt{N}$, every matrix entry of both $\ketbra{\psi_N(b)}{\psi_N(b)}$ and $\bar{\rho}_N(b)$ is purely rational and $\rank(\bar{\rho}_N(1/\sqrt{N})) = \frac{1}{2}(N-1)(N-2)$.
+We unconditionally disprove Conjecture~1 of Tran, Zuppardo, de Rosier, Knips, Laskowski, Paterek, and Weinfurter (\textit{Phys.\ Rev.\ A} \textbf{95}, 062331, 2017), which conjectured that no genuinely $N$-partite entangled (GME) pure state of an even number $N$ of qubits admits an anti-state (a quantum state, pure or mixed, whose full $N$-body Pauli correlation tensor is the exact negative of that of the pure state). For every even integer $N = m + 1 \ge 4$ and every parameter $b \in (0, 1)$, we consider the $S_m$-permutation-invariant GME pure state $\ket{\psi_N(b)} = \sqrt{1-b^2}\,\ket{0^{\otimes m}}\ket{0} + b\,\ket{W_m}\ket{1}$, where $\ket{W_m} = m^{-1/2}\sum_{i=1}^m \ket{e_i}$. Our main results are fourfold.
+First, for every even $N \ge 4$ and every $b \in (0, 1/\sqrt{N}]$, we construct an explicit closed-form mixed anti-state $\bar{\rho}_N(b)$ supported on the $\frac{1}{2}N(N-1)$-dimensional odd-parity shell $V_1 \oplus V_3$; we prove positive semidefiniteness analytically for all even $N \ge 4$ via an exact $S_m$-isotypic block diagonalization, and prove exact cancellation across all $3^N$ full $N$-body Pauli strings. At the rational construction boundary $b = 1/\sqrt{N}$, every matrix entry of both $\ketbra{\psi_N(b)}{\psi_N(b)}$ and $\bar{\rho}_N(b)$ is purely rational and $\rank(\bar{\rho}_N(1/\sqrt{N})) = \frac{1}{2}(N-1)(N-2)$.
 Second, for every even $N \ge 4$ and every $b \in (0, 1/\sqrt{N}]$, we prove analytically that the equal mixture $\rho_{\mathrm{mix},N}(b) = \frac{1}{2}\ketbra{\psi_N(b)}{\psi_N(b)} + \frac{1}{2}\bar{\rho}_N(b)$ has identically vanishing $N$-partite correlation tensor, is unconditionally genuinely $N$-partite entangled, and exhibits a negative partial transpose (NPT) across all $2^{N-1}-1$ nontrivial bipartitions via a universal $2\times 2$ principal minor of determinant $-b^2(1-b^2)/(4(N-1)) < 0$.
-Third, for $N = 4$ and every $b \in (0, 1)$, we establish the exact sharp existence threshold: $\ket{\psi_4(b)}$ admits an anti-state (of any rank) if and only if $b^2 \le \frac{1}{4}$. Necessity for all $b^2 \in (\frac{1}{4}, 1)$ is certified by an explicit $14$-term integer four-body Pauli witness $W_4$ whose restriction to the odd-parity subspace factors as $W_4|_{\Hodd} + 4I_8 = [6\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)\otimes(I_3 - \frac{1}{3}J_3)] \oplus 4\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr) \succeq 0$. Evaluating $W_4$ at $b^2 = \frac{3}{4}$ yields an analytic proof that the symmetric four-qubit Dicke state $\ket{W_4} = X_4\ket{\psi_4(\sqrt{3}/2)}$ admits no anti-state.
-Fourth, for $N = 4$ we prove an exact minimal-rank dichotomy: for every $b \in (0, 1)$, $\ket{\psi_4(b)}$ admits no pure (rank-$1$) anti-state, explaining why numerical searches over pure candidates did not detect counterexamples; at $b = \frac{1}{2}$, we construct an exact rank-$2$ anti-state $\bar{\rho}_4^{(2)}$ over $\mathbb{Q}(e^{2\pi i/3})$. Mixing $\ket{\psi_4(\frac{1}{2})}$ with $\bar{\rho}_4^{(2)}$ yields the first analytical rank-$3$ four-qubit GME state with vanishing four-partite correlations, certified by the exact projector witness $W_{\mathrm{GME}} = \frac{11}{12}I_{16} - P_3$ with exact white-noise tolerance $p_* = \frac{4}{39}$.
-All analytical proofs are independently backed by exact rational and cyclotomic software certificates, $55$-digit numerical checks, adversarial unit tests, and an \texttt{Init}-only Lean~4.36.0 formalization of the underlying universal algebraic and sum-of-squares identities.
+Third, for $N = 4$ and every $b \in (0, 1)$, we establish the exact sharp existence threshold: $\ket{\psi_4(b)}$ admits an anti-state (of any rank) if and only if $b^2 \le \frac{1}{4}$. Necessity for all $b^2 \in (\frac{1}{4}, 1)$ is certified by an explicit $14$-term integer four-body Pauli witness $\Wwit$ whose restriction to the odd-parity subspace factors as $\Wwit|_{\Hodd} + 4I_8 = [6\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)\otimes(I_3 - \frac{1}{3}J_3)] \oplus 4\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr) \succeq 0$. Evaluating $\Wwit$ at $b^2 = \frac{3}{4}$ yields an analytic proof that the symmetric four-qubit Dicke state $\ket{W_4} = X_4\ket{\psi_4(\sqrt{3}/2)}$ admits no anti-state.
+Fourth, for $N = 4$ we prove uniform pure-anti-state impossibility and an exact rank-$2$ boundary construction: for every $b \in (0, 1)$, $\ket{\psi_4(b)}$ admits no pure (rank-$1$) anti-state (so any anti-state has rank at least~$2$, explaining why numerical searches over pure candidates did not detect counterexamples); at the boundary $b = \frac{1}{2}$, this rank-$2$ lower bound is achieved analytically by an explicit rank-$2$ anti-state $\bar{\rho}_4^{(2)}$ over $\mathbb{Q}(e^{2\pi i/3})$. Mixing $\ket{\psi_4(\frac{1}{2})}$ with $\bar{\rho}_4^{(2)}$ yields the first analytical rank-$3$ four-qubit GME state with vanishing four-partite correlations, certified by the exact projector witness $W_{\mathrm{GME}} = \frac{11}{12}I_{16} - P_3$, which detects genuine four-partite entanglement of the white-noise mixture $(1-p)\rho_{\mathrm{mix},4}^{(3)} + p\frac{I_{16}}{16}$ throughout $0 \le p < \frac{4}{39}$ (the exact detection threshold of the witness $W_{\mathrm{GME}}$).
+All universal proofs are completely analytical, supplemented by finite-instance exact rational and cyclotomic certificates, $55$-digit working-precision numerical checks, adversarial unit tests, and an \texttt{Init}-only Lean~4.36.0 formalization of the underlying integer-scaled algebraic and sum-of-squares identities.
 \end{abstract}
 
 \section{Introduction}
@@ -64,9 +65,9 @@ T_{j_1 \cdots j_N}(\rho) := \Tr\!\bigl(\rho \, (\sigma_{j_1} \otimes \cdots \oti
 \end{equation}
 where $\sigma_1 = X$, $\sigma_2 = Y$, and $\sigma_3 = Z$ denote the single-qubit Pauli operators. Because full-body correlations are invariant under local unitaries up to orthogonal rotations and govern Bell nonlocality and multipartite entanglement criteria~\cite{Laskowski2012,Tran2015}, a natural question is whether genuine $N$-partite entanglement (GME) requires nonzero $N$-partite correlations.
 
-Kaszlikowski, Sen(De), Sen, Vedral, and Winter~\cite{Kaszlikowski2008} showed that for odd $N$, GME states can exist with identically vanishing $N$-partite correlation tensors, because every pure state $\ket{\psi}$ of an odd number of qubits admits an exact \emph{universal spin-flipped anti-state} $\ket{\bar{\psi}} := (Y^{\otimes N})\ket{\psi^*}$ satisfying $T_{j_1\cdots j_N}(\ketbra{\bar{\psi}}{\bar{\psi}}) = -T_{j_1\cdots j_N}(\ketbra{\psi}{\psi})$ for all $j_1,\dots,j_N \in \{1,2,3\}$; equal mixtures $\frac{1}{2}(\ketbra{\psi}{\psi} + \ketbra{\bar{\psi}}{\bar{\psi}})$ therefore have $T \equiv 0$ and can remain GME~\cite{Kaszlikowski2008,Schwemmer2015}.
+Kaszlikowski, Sen(De), Sen, Vedral, and Winter~\cite{Kaszlikowski2008} constructed the first odd-$N$ GME states with identically vanishing $N$-partite correlation tensors by mixing odd-qubit $W$ states with their spin-flipped counterparts. Schwemmer et al.~\cite{Schwemmer2015} (see also~\cite{Laskowski2012}) developed the general odd-$N$ anti-state mechanism: for odd $N$, every pure state $\ket{\psi}$ admits the universal spin-flipped anti-state $\ket{\bar{\psi}} := (Y^{\otimes N})\ket{\psi^*}$ satisfying $T_{j_1\cdots j_N}(\ketbra{\bar{\psi}}{\bar{\psi}}) = -T_{j_1\cdots j_N}(\ketbra{\psi}{\psi})$ for all $j_1,\dots,j_N \in \{1,2,3\}$, so equal mixtures $\frac{1}{2}(\ketbra{\psi}{\psi} + \ketbra{\bar{\psi}}{\bar{\psi}})$ have $T \equiv 0$ and can remain GME.
 
-For \emph{even} $N$, universal spin-flipping preserves the sign of every $N$-body Pauli string rather than reversing it, so no universal anti-state operation exists. Tran, Zuppardo, de Rosier, Knips, Laskowski, Paterek, and Weinfurter~\cite{Tran2017} formalized the general notion of an anti-state in Section~I.C of~\cite{Tran2017}:
+For \emph{even} $N$, universal spin-flipping $\Theta := Y^{\otimes N} K$ (with $K$ denoting complex conjugation in the computational basis) preserves rather than reverses the sign of every $N$-body Pauli expectation, and no universal anti-state map exists in general (for instance, even-$N$ GHZ states~\cite{Schwemmer2015} and all entangled pure two-qubit states~\cite{Tran2017} admit no anti-state at all). Tran, Zuppardo, de Rosier, Knips, Laskowski, Paterek, and Weinfurter~\cite{Tran2017} formalized the general notion of an anti-state in Section~II.C of~\cite{Tran2017} (Section~I.C of \texttt{arXiv:1704.03385}):
 
 \begin{definition}[Anti-state, Tran et al.~\cite{Tran2017}]
 \label{def:antistate}
@@ -78,40 +79,40 @@ T_{j_1 \cdots j_N}(\bar{\rho}) = -T_{j_1 \cdots j_N}(\rho)
 \end{equation}
 \end{definition}
 
-For $N = 2$ qubits, Tran et al.~\cite{Tran2017} proved two foundational theorems: Theorem~1 of~\cite{Tran2017} shows that no entangled pure two-qubit state admits an anti-state (explicitly allowing arbitrary mixed anti-states $\bar{\rho}$), and Theorem~2 of~\cite{Tran2017} shows that every two-qubit state with $T_{j_1 j_2}(\rho) = 0$ is separable. Based on Theorem~1 and extensive numerical evidence at $N = 4$, Tran et al.~\cite{Tran2017} formulated Conjecture~1:
+For $N = 2$ qubits, Tran et al.~\cite{Tran2017} proved two foundational results: Theorem~1 of~\cite{Tran2017} shows that no entangled pure two-qubit state admits an anti-state (explicitly allowing arbitrary mixed anti-states $\bar{\rho}$), and Theorem~2 of~\cite{Tran2017} shows that every two-qubit state with $T_{j_1 j_2}(\rho) = 0$ is separable. Based on Theorem~1 and numerical searches over pure candidate anti-states at both $N = 4$ and $N = 6$ qubits (including GHZ, $W$, Dicke, and random pure states), Tran et al.~\cite{Tran2017} formulated Conjecture~1:
 \begin{quote}
 \emph{Conjecture~1 (\cite{Tran2017}): There is no anti-state to an arbitrary genuinely $N$-partite entangled pure state of even-$N$ qubits.}
 \end{quote}
-To construct even-$N$ GME states without $N$-partite correlations despite Conjecture~1, Tran et al.~\cite{Tran2017} introduced an analytical rank-$4$ four-qubit mixture (Eq.~(13) of~\cite{Tran2017}) together with a numerically optimized rank-$3$ four-qubit state (Section~II.B of~\cite{Tran2017}). Subsequent work by Designolle, Giraud, and Martin~\cite{Designolle2017} proved that no \emph{fully symmetric} even-$N$ state with vanishing $N$-partite correlations can exist at all, and K{\l}obus et al.~\cite{Klobus2019} studied higher-order correlation structures without resolving Conjecture~1.
+To construct even-$N$ GME states without $N$-partite correlations despite Conjecture~1, Tran et al.~\cite{Tran2017} introduced an analytical rank-$4$ even-$N$ mixture (Eqs.~(10) and~(11) of~\cite{Tran2017}) together with a numerically optimized rank-$3$ four-qubit state in their subsection on entanglement without correlations. Subsequent work by Designolle, Giraud, and Martin~\cite{Designolle2017} proved that no state supported in the \emph{fully symmetric} (Dicke) subspace of an even number of qubits can have vanishing $N$-partite correlations, and K{\l}obus et al.~\cite{Klobus2019} investigated higher-local-dimension entanglement without correlations without resolving Conjecture~1.
 
 \subsection{Summary of Main Results}
 \label{sec:summary}
 
-In this work we completely disprove Conjecture~1 of~\cite{Tran2017} in \emph{every} even dimension $N \ge 4$, characterize the exact existence boundary and minimal-rank structure at $N = 4$, and obtain closed-form GME states without $N$-partite correlations for all even $N \ge 4$ as well as the first analytical rank-$3$ example at $N = 4$.
+In this work we completely disprove Conjecture~1 of~\cite{Tran2017} for \emph{every} even number of qubits $N \ge 4$, characterize the exact existence boundary and rank-$1$ vs.\ boundary rank-$2$ structure at $N = 4$, and obtain closed-form GME states without $N$-partite correlations for all even $N \ge 4$ as well as the first analytical rank-$3$ example at $N = 4$.
 
-For any even integer $N = m + 1 \ge 4$ (so $m = N - 1 \ge 3$ is odd) and any $b \in (0, 1)$, define the $S_m$-symmetric pure $N$-qubit state
+For any even integer $N = m + 1 \ge 4$ (so $m = N - 1 \ge 3$ is odd) and any $b \in (0, 1)$, define the $S_m$-permutation-invariant pure $N$-qubit state
 \begin{equation}
 \label{eq:psi_def}
 \ket{\psi_N(b)} := \sqrt{1 - b^2}\,\ket{0^{\otimes m}}\ket{0} + b\,\ket{W_m}\ket{1},
 \qquad \ket{W_m} := \frac{1}{\sqrt{m}}\sum_{i=1}^{m}\ket{e_i},
 \end{equation}
-where $e_i \in \{0, 1\}^m$ is the $i$-th standard basis bitstring of Hamming weight~$1$, and qubits are ordered $(1, \dots, m, N)$. Up to the single-qubit bit flip $X_N$, $\ket{\psi_N(b)}$ is an asymmetric $W$-class state; at $b^2 = (N-1)/N$, $X_N\ket{\psi_N(\sqrt{(N-1)/N})} = \ket{W_N}$ is the fully symmetric $N$-qubit Dicke state with one excitation. Notice that $\ket{\psi_N(b)}$ is invariant under permutations of the first $m = N - 1$ qubits but is \emph{not} fully $S_N$-symmetric, cleanly bypassing the symmetric-subspace obstruction of Designolle, Giraud, and Martin~\cite{Designolle2017}.
+where $e_i \in \{0, 1\}^m$ is the $i$-th standard basis bitstring of Hamming weight~$1$, and qubits are ordered $(1, \dots, m, N)$. Up to the single-qubit bit flip $X_N$, $\ket{\psi_N(b)}$ is an asymmetric $W$-class state; at $b^2 = (N-1)/N$, $X_N\ket{\psi_N(\sqrt{(N-1)/N})} = \ket{W_N}$ is the fully symmetric $N$-qubit Dicke state with one excitation. Notice that $\ket{\psi_N(b)}$ is invariant under permutations of the first $m = N - 1$ qubits but is \emph{not} supported in the fully $S_N$-symmetric Dicke subspace, cleanly bypassing the symmetric-subspace obstruction of Designolle, Giraud, and Martin~\cite{Designolle2017}.
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
 \item \textbf{Theorem~\ref{thm:all_even_N} (All-Even-$N$ Unconditional Disproof):}
-For every even $N = m + 1 \ge 4$ and every $b \in (0, 1)$, $\ket{\psi_N(b)}$ is genuinely $N$-partite entangled. For every $b \in (0, 1/\sqrt{N}]$, $\ket{\psi_N(b)}$ admits an explicit closed-form mixed anti-state $\bar{\rho}_N(b)$ supported on the $\frac{1}{2}N(N-1)$-dimensional odd-parity shell $V_1 \oplus V_3$. Positive semidefiniteness for all even $N \ge 4$ is proved analytically via exact $S_m$-isotypic block diagonalization, and cancellation holds identically across all $3^N$ full $N$-body Pauli strings. At the critical rational point $b = 1/\sqrt{N}$, every entry of both $\ketbra{\psi_N(b)}{\psi_N(b)}$ and $\bar{\rho}_N(b)$ is purely rational, and $\bar{\rho}_N(1/\sqrt{N})$ has exact spectrum $\frac{1}{N-2}$ ($\times 1$), $\frac{1}{N}$ ($\times (N-2)$), and $\frac{2}{N(N-1)(N-2)}$ ($\times \frac{(N-1)(N-4)}{2}$) with exact rank $\frac{1}{2}(N-1)(N-2)$.
+For every even $N = m + 1 \ge 4$ and every $b \in (0, 1)$, $\ket{\psi_N(b)}$ is genuinely $N$-partite entangled. For every $b \in (0, 1/\sqrt{N}]$, $\ket{\psi_N(b)}$ admits an explicit closed-form mixed anti-state $\bar{\rho}_N(b)$ supported on the $\frac{1}{2}N(N-1)$-dimensional odd-parity shell $V_1 \oplus V_3$. Positive semidefiniteness for all even $N \ge 4$ is proved analytically via exact $S_m$-isotypic block diagonalization, and exact cancellation holds across all $3^N$ full $N$-body Pauli strings. At the rational construction boundary $b = 1/\sqrt{N}$, every entry of both $\ketbra{\psi_N(b)}{\psi_N(b)}$ and $\bar{\rho}_N(b)$ is purely rational, and $\bar{\rho}_N(1/\sqrt{N})$ has exact spectrum $\frac{1}{N-2}$ ($\times 1$), $\frac{1}{N}$ ($\times (N-2)$), and $\frac{2}{N(N-1)(N-2)}$ ($\times \frac{(N-1)(N-4)}{2}$) with exact rank $\frac{1}{2}(N-1)(N-2)$.
 
 \item \textbf{Theorem~\ref{thm:all_even_N_gme} (All-Even-$N$ GME and Universal NPT Without Correlations):}
 For every even $N = m + 1 \ge 4$ and every $b \in (0, 1/\sqrt{N}]$, the equal mixture $\rho_{\mathrm{mix},N}(b) := \frac{1}{2}\ketbra{\psi_N(b)}{\psi_N(b)} + \frac{1}{2}\bar{\rho}_N(b)$ has $T_{j_1\cdots j_N}(\rho_{\mathrm{mix},N}(b)) = 0$ for all $j_1,\dots,j_N \in \{1,2,3\}$, is unconditionally genuinely $N$-partite entangled (proved in six lines via a zero-population Cauchy-Schwarz coherence bound), and violates the Peres-Horodecki positive partial transpose (PPT) criterion~\cite{Peres1996,Horodecki1996} across all $2^{N-1}-1$ nontrivial bipartitions via a universal $2\times 2$ principal minor of determinant $-b^2(1-b^2)/(4(N-1)) < 0$.
 
 \item \textbf{Theorem~\ref{thm:n4_sharp} (Exact Sharp Existence Threshold for $N = 4$ and $\ket{W_4}$ Corollary):}
-For $N = 4$ and every $b \in (0, 1)$, $\ket{\psi_4(b)}$ admits an anti-state (pure or mixed, arbitrary rank) if and only if $b^2 \le \frac{1}{4}$. Non-existence for all $b^2 \in (\frac{1}{4}, 1)$ is proved analytically via an explicit $14$-term integer four-body Pauli witness $W_4$ satisfying an exact tensor-product sum-of-squares factorization on the odd-parity subspace $\Hodd$. In particular, at $b^2 = \frac{3}{4}$ this gives an analytic proof that $\ket{W_4}$ admits no anti-state.
+For $N = 4$ and every $b \in (0, 1)$, $\ket{\psi_4(b)}$ admits an anti-state (pure or mixed, arbitrary rank) if and only if $b^2 \le \frac{1}{4}$. Non-existence for all $b^2 \in (\frac{1}{4}, 1)$ is proved analytically via an explicit $14$-term integer four-body Pauli witness $\Wwit$ satisfying an exact tensor-product sum-of-squares factorization on the odd-parity subspace $\Hodd$. In particular, at $b^2 = \frac{3}{4}$ this gives an analytic proof that $\ket{W_4}$ admits no anti-state (Corollary~\ref{cor:W4}).
 
-\item \textbf{Theorem~\ref{thm:n4_rank_dichotomy} (Exact Minimal-Rank Dichotomy at $N = 4$ and Analytical Rank-$3$ GME State):}
-For $N = 4$ and every $b \in (0, 1)$, $\ket{\psi_4(b)}$ admits \emph{no pure (rank-$1$) anti-state}, proved via a five-line complementary-amplitude pigeonhole argument. At $b = \frac{1}{2}$, we construct an explicit rank-$2$ anti-state $\bar{\rho}_4^{(2)} = \frac{1}{2}\ketbra{w_0}{w_0} + \frac{1}{2}\ketbra{z}{z}$ over $\mathbb{Q}(\omega)$ ($\omega = e^{2\pi i/3}$). The resulting equal mixture $\rho_{\mathrm{mix},4}^{(3)} = \frac{1}{2}\ketbra{\psi_4(\frac{1}{2})}{\psi_4(\frac{1}{2})} + \frac{1}{2}\bar{\rho}_4^{(2)}$ is the first analytical rank-$3$ four-qubit GME state without four-partite correlations. We certify its GME via the exact projector witness $W_{\mathrm{GME}} = \frac{11}{12}I_{16} - P_3$ using explicit sum-of-squares identities across all seven bipartitions, proving white-noise robustness for all $0 \le p < \frac{4}{39}$.
+\item \textbf{Theorem~\ref{thm:n4_rank_dichotomy} (Pure Impossibility, Boundary Rank-$2$ Anti-State, and Analytical Rank-$3$ GME State at $N = 4$):}
+For $N = 4$ and every $b \in (0, 1)$, $\ket{\psi_4(b)}$ admits \emph{no pure (rank-$1$) anti-state}, proved via a five-line complementary-amplitude pigeonhole argument (hence any anti-state of $\ket{\psi_4(b)}$ has rank at least~$2$). At the boundary $b = \frac{1}{2}$, this lower bound is attained analytically by an explicit rank-$2$ anti-state $\bar{\rho}_4^{(2)} = \frac{1}{2}\ketbra{w_0}{w_0} + \frac{1}{2}\ketbra{z}{z}$ over $\mathbb{Q}(\omega)$ ($\omega = e^{2\pi i/3}$). The resulting equal mixture $\rho_{\mathrm{mix},4}^{(3)} = \frac{1}{2}\ketbra{\psi_4(\frac{1}{2})}{\psi_4(\frac{1}{2})} + \frac{1}{2}\bar{\rho}_4^{(2)}$ is the first analytical rank-$3$ four-qubit GME state without four-partite correlations. We certify its GME via the exact projector witness $W_{\mathrm{GME}} = \frac{11}{12}I_{16} - P_3$ using explicit sum-of-squares identities across all seven bipartitions, establishing that $W_{\mathrm{GME}}$ detects GME of the white-noise mixture $(1-p)\rho_{\mathrm{mix},4}^{(3)} + p\frac{I_{16}}{16}$ throughout $0 \le p < \frac{4}{39}$ (the exact detection threshold of $W_{\mathrm{GME}}$).
 \end{enumerate}
 
-The paper is organized as follows. Section~\ref{sec:all_even_N} proves Theorem~\ref{thm:all_even_N}. Section~\ref{sec:gme_npt} proves Theorem~\ref{thm:all_even_N_gme}. Section~\ref{sec:n4_sharp} proves Theorem~\ref{thm:n4_sharp} and its $\ket{W_4}$ corollary. Section~\ref{sec:n4_rank} proves Theorem~\ref{thm:n4_rank_dichotomy}. Section~\ref{sec:verification} details our four independent computational and formal verification layers and exact coverage boundaries. Appendix~\ref{app:repro} provides a self-contained reproducibility protocol.
+The paper is organized as follows. Section~\ref{sec:all_even_N} proves Theorem~\ref{thm:all_even_N}. Section~\ref{sec:gme_npt} proves Theorem~\ref{thm:all_even_N_gme}. Section~\ref{sec:n4_sharp} proves Theorem~\ref{thm:n4_sharp} and Corollary~\ref{cor:W4}. Section~\ref{sec:n4_rank} proves Theorem~\ref{thm:n4_rank_dichotomy}. Section~\ref{sec:verification} details our four independent computational and formal verification layers and exact coverage boundaries. Appendix~\ref{app:repro} provides a reproducibility protocol with pinned script checksums.
 
 \section{All-Even-\texorpdfstring{$N$}{N} Unconditional Disproof of Conjecture~1}
 \label{sec:all_even_N}
@@ -153,7 +154,7 @@ T_{Y_i Y_N Z_{\mathrm{rest}}}(\ketbra{\psi_N(b)}{\psi_N(b)}) &= -\frac{2b\sqrt{1
 \end{align}
 where $Z_{\mathrm{rest}}$ acts as $Z$ on all qubits not explicitly listed, and all remaining $3^N - 1 - m(m+1)$ full $N$-body Pauli expectations vanish identically.
 
-\item \textup{(Explicit closed-form anti-state for all $b \in (0, 1/\sqrt{N}]$.)} For every $b \in (0, 1/\sqrt{N}]$, define the real symmetric operator $\bar{\rho}_N(b)$ supported on $V_1 \oplus V_3$ in block form
+\item \textup{(Explicit closed-form anti-state for all $b \in (0, 1/\sqrt{N}]$.)} For every $b \in (0, 1/\sqrt{N}]$, define the real symmetric $S_m$-permutation-invariant operator $\bar{\rho}_N(b)$ supported on $V_1 \oplus V_3$ in block form
 \begin{equation}
 \label{eq:antistate_blocks}
 \bar{\rho}_N(b)\big|_{V_1 \oplus V_3} := \begin{pmatrix} A & C \\ C^T & D \end{pmatrix},
@@ -177,7 +178,7 @@ and scalar parameters
 \end{equation}
 Then $\bar{\rho}_N(b) \succeq 0$, $\Tr(\bar{\rho}_N(b)) = 1$, and $T_{j_1\cdots j_N}(\bar{\rho}_N(b)) = -T_{j_1\cdots j_N}(\ketbra{\psi_N(b)}{\psi_N(b)})$ for all $j_1,\dots,j_N \in \{1, 2, 3\}$. Hence $\bar{\rho}_N(b)$ is an anti-state of $\ket{\psi_N(b)}$, disproving Conjecture~1 of~\cite{Tran2017} for every even $N \ge 4$.
 
-\item \textup{(Rational boundary spectrum and rank.)} For $b \in (0, 1/\sqrt{N})$, $\bar{\rho}_N(b)$ has full rank $\frac{1}{2}N(N-1)$ on $V_1 \oplus V_3$. At the critical point $b = 1/\sqrt{N}$, every entry of both $\ketbra{\psi_N(1/\sqrt{N})}{\psi_N(1/\sqrt{N})}$ and $\bar{\rho}_N(1/\sqrt{N})$ is rational (with $\gamma = \frac{1}{N(N-2)}$), and the exact nonzero spectrum of $\bar{\rho}_N(1/\sqrt{N})$ consists of
+\item \textup{(Rational construction-boundary spectrum and rank.)} For $b \in (0, 1/\sqrt{N})$, $\bar{\rho}_N(b)$ has full rank $\frac{1}{2}N(N-1)$ on $V_1 \oplus V_3$. At the rational construction boundary $b = 1/\sqrt{N}$, every entry of both $\ketbra{\psi_N(1/\sqrt{N})}{\psi_N(1/\sqrt{N})}$ and $\bar{\rho}_N(1/\sqrt{N})$ is rational (with $\gamma = \frac{1}{N(N-2)}$), and the exact nonzero spectrum of $\bar{\rho}_N(1/\sqrt{N})$ consists of
 \begin{equation}
 \label{eq:crit_spectrum}
 \frac{1}{N-2}\;\;(\text{mult.\ } 1), \qquad
@@ -197,7 +198,7 @@ where the third eigenvalue is absent for $N = 4$ and strictly positive for all e
 \end{equation*}
 The two vectors on $A$ ($\ket{0_A}$ and $\ket{W_A}$) are orthonormal, and the two unnormalized vectors on $B$ are mutually orthogonal with squared norms $1 - \frac{k}{m}b^2$ and $\frac{k}{m}b^2$. Since $0 < b < 1$ and $1 \le k \le m$, both squared norms are strictly positive. Thus $\ket{\psi_N(b)}$ is entangled across every bipartition, hence GME.
 
-\textbf{Part (ii).} Every basis vector in $\supp(\ket{\psi_N(b)}) = \{\ket{0^{\otimes m}, 0}\} \cup \{\ket{e_i, 1}\}_{i=1}^m$ has even Hamming weight ($0$ or $2$), so $Z^{\otimes N}\ket{\psi_N(b)} = +\ket{\psi_N(b)}$, proving~\eqref{eq:psi_T_Z}. Any two basis states in $\supp(\ket{\psi_N(b)})$ have Hamming distance $0$ or $2$, so any $N$-body Pauli string with $k \ge 4$ factors in $\{X, Y\}$ has zero matrix elements on $\supp(\ket{\psi_N(b)})$ and vanishes identically. Since $\ket{\psi_N(b)}$ is real in the computational basis, any Pauli string with an odd number of $Y$ factors is purely imaginary skew-symmetric and has zero expectation. For $k = 2$ non-$Z$ factors, only $X_r X_s Z_{\mathrm{rest}}$ and $Y_r Y_s Z_{\mathrm{rest}}$ remain:
+\textbf{Part (ii).} Every basis vector in $\supp(\ket{\psi_N(b)}) = \{\ket{0^{\otimes m}, 0}\} \cup \{\ket{e_i, 1}\}_{i=1}^m$ has even Hamming weight ($0$ or $2$), so $Z^{\otimes N}\ket{\psi_N(b)} = +\ket{\psi_N(b)}$, proving~\eqref{eq:psi_T_Z}. Any two basis states in $\supp(\ket{\psi_N(b)})$ have Hamming distance $0$ or $2$, so any $N$-body Pauli string with $k \ge 4$ factors in $\{X, Y\}$ has zero matrix elements on $\supp(\ket{\psi_N(b)})$, and its expectation vanishes identically. Since $\ket{\psi_N(b)}$ is real in the computational basis, any Pauli string with an odd number of $Y$ factors is purely imaginary skew-symmetric and has zero expectation. For $k = 2$ non-$Z$ factors, only $X_r X_s Z_{\mathrm{rest}}$ and $Y_r Y_s Z_{\mathrm{rest}}$ remain:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
 \item On $1 \le i < j \le m$, the unique pair differing on $\{i, j\}$ is $\{\ket{e_i, 1}, \ket{e_j, 1}\}$. Here qubit $N$ is $\ket{1}$ ($Z_N = -1$) and all other $m - 2$ qubits are $\ket{0}$ ($Z = +1$), so $Z_{\mathrm{rest}} = -1$. On qubits $(i, j)$, both $X_i X_j$ and $Y_i Y_j$ send $\ket{10} \mapsto +\ket{01}$ (since $Y\ket{1} = -i\ket{0}$ and $Y\ket{0} = i\ket{1}$, $(-i)(i) = +1$). Summing both off-diagonal directions yields $2 \cdot \frac{b^2}{m} \cdot (-1) = -\frac{2b^2}{m}$, proving~\eqref{eq:psi_T_ij}.
 \item On $1 \le i \le m$ and qubit $N$, the unique pair differing on $\{i, N\}$ is $\{\ket{0^{\otimes m}, 0}, \ket{e_i, 1}\}$. All remaining $m - 1$ qubits are $\ket{0}$ ($Z_{\mathrm{rest}} = +1$), $X_i X_N \ket{00} = +\ket{11}$, and $Y_i Y_N \ket{00} = (i)(i)\ket{11} = -\ket{11}$. Summing both directions gives $\pm 2\frac{b\sqrt{1-b^2}}{\sqrt{m}}$, proving~\eqref{eq:psi_T_iNX} and~\eqref{eq:psi_T_iNY}.
@@ -219,7 +220,7 @@ Next, we evaluate $T_P(\bar{\rho}_N(b))$ for every $P \in \{X, Y, Z\}^{\otimes N
   (a) pairs in $V_1$ have Hamming distance $0$ or $2$;
   (b) $C_{k, \{i, j\}} \ne 0$ only when $k \in \{i, j\}$, in which case $\ket{e_k, 0}$ and $\ket{e_i \oplus e_j, 1}$ differ precisely on the two qubits $(\{i, j\}\setminus\{k\}) \cup \{N\}$, hence have Hamming distance $2$;
   (c) $D_{e, e'} \ne 0$ only when $|e \cap e'| \ge 1$, in which case $\ket{e, 1}$ and $\ket{e', 1}$ have Hamming distance $0$ or $2$.
-  Consequently, \emph{every nonzero matrix entry of $\bar{\rho}_N(b)$ connects basis states at Hamming distance $0$ or $2$}. Every Pauli string with $k \ge 4$ factors in $\{X, Y\}$ therefore vanishes identically on $\bar{\rho}_N(b)$.
+  Consequently, \emph{every nonzero matrix entry of $\bar{\rho}_N(b)$ connects basis states at Hamming distance $0$ or $2$}. Every Pauli string with $k \ge 4$ factors in $\{X, Y\}$ therefore has expectation~$0$ on $\bar{\rho}_N(b)$.
 \item For $X_i X_j Z_{\mathrm{rest}}$ and $Y_i Y_j Z_{\mathrm{rest}}$ ($1 \le i < j \le m$), the pairs of basis states in $V_1 \oplus V_3$ at Hamming difference $\{i, j\}$ are:
   (a) the single pair $\{\ket{e_i, 0}, \ket{e_j, 0}\}$ in $V_1$, with entry $\beta$, $Z_{\mathrm{rest}} = +1$, and $X_i X_j = Y_i Y_j = +1$ on $\ket{10} \leftrightarrow \ket{01}$;
   (b) the $m - 2$ pairs $\{\ket{e_i \oplus e_k, 1}, \ket{e_j \oplus e_k, 1}\}$ in $V_3$ ($k \in \{1,\dots,m\}\setminus\{i, j\}$), each with entry $\delta$, $Z_k Z_N = (-1)(-1) = +1$ (so $Z_{\mathrm{rest}} = +1$), and $X_i X_j = Y_i Y_j = +1$.
@@ -314,7 +315,7 @@ Consequently, $(\rho_{\mathrm{mix}, N}(b))^{T_A}$ has a strictly negative eigenv
 \label{eq:npt_eig_bound}
 \lambda_-(N, b) := \frac{\alpha}{4} - \sqrt{\frac{\alpha^2}{16} + \frac{b^2(1-b^2)}{4(N-1)}} < 0.
 \end{equation}
-At the rational boundary $b = 1/\sqrt{N}$, $\det M_{2\times 2}(N, 1/\sqrt{N}) = -\frac{1}{4N^2} < 0$.
+At the rational construction boundary $b = 1/\sqrt{N}$, $\det M_{2\times 2}(N, 1/\sqrt{N}) = -\frac{1}{4N^2} < 0$.
 \end{enumerate}
 \end{theorem}
 
@@ -361,11 +362,11 @@ For the off-diagonal entry, transposing the $A$-index exchanges $e_i|_A$ and $0_
 This yields~\eqref{eq:npt_minor}. The smaller eigenvalue of $M_{2\times 2}(N, b)$ is $\lambda_-(N, b)$ in~\eqref{eq:npt_eig_bound}, so Cauchy's interlacing theorem implies $\lambda_{\min}((\rho_{\mathrm{mix}, N}(b))^{T_A}) \le \lambda_-(N, b) < 0$. Setting $b = 1/\sqrt{N}$ gives $b^2(1-b^2)/(4(N-1)) = \frac{1}{4N^2}$.
 \end{proof}
 
-Table~\ref{tab:all_even_N} collects exact spectral invariants and $55$-digit numerical benchmarks of $\bar{\rho}_N(1/\sqrt{N})$ and $\rho_{\mathrm{mix}, N}(1/\sqrt{N})$ across $N \in \{4, 6, 8, 10, 12\}$.
+Table~\ref{tab:all_even_N} collects exact spectral invariants and $55$-digit working-precision numerical evaluations of $\bar{\rho}_N(1/\sqrt{N})$ and $\rho_{\mathrm{mix}, N}(1/\sqrt{N})$ across $N \in \{4, 6, 8, 10, 12\}$.
 
 \begin{table}[t]
 \centering
-\caption{Exact structural invariants and $55$-digit numerical values (rounded to $10$ significant digits) at the rational critical boundary $b = 1/\sqrt{N}$ for even $N \in \{4, 6, 8, 10, 12\}$. Columns $\dim(V_1 \oplus V_3)$, $\rank(\bar{\rho}_N)$, $\lambda_{\mathbf{1}}$, $\lambda_{\mathbf{std}}$, $\lambda_{\mathbf{W}}$, and coherence ratio $\sqrt{m/(m-1)}$ are exact; $\lambda_-(2\times 2)$ is the universal upper bound~\eqref{eq:npt_eig_bound} on the minimum partial-transpose eigenvalue across all $2^{N-1}-1$ bipartitions.}
+\caption{Exact structural invariants and $55$-digit working-precision numerical evaluations (rounded to $10$ significant digits) at the rational construction boundary $b = 1/\sqrt{N}$ for even $N \in \{4, 6, 8, 10, 12\}$. Columns $\dim(V_1 \oplus V_3)$, $\rank(\bar{\rho}_N)$, and $(\lambda_{\mathbf{1}}, \lambda_{\mathbf{std}}, \lambda_{\mathbf{W}})$ are exact; $b_*$, $\sqrt{(N-1)/(N-2)}$, and $\lambda_-(2\times 2)$ (the universal upper bound~\eqref{eq:npt_eig_bound} on the minimum partial-transpose eigenvalue across all $2^{N-1}-1$ cuts) are displayed to $10$ significant digits.}
 \label{tab:all_even_N}
 \small
 \setlength{\tabcolsep}{5pt}
@@ -385,46 +386,46 @@ $12$ & $0.2886751346$ & $66$ & $55$ & $(\frac{1}{10}, \frac{1}{12}, \frac{1}{660
 \section{Exact Sharp Existence Threshold for \texorpdfstring{$N = 4$}{N = 4} and Non-Existence for \texorpdfstring{$\ket{W_4}$}{|W\_4>}}
 \label{sec:n4_sharp}
 
-Theorem~\ref{thm:all_even_N} proves that $\ket{\psi_4(b)}$ admits an anti-state whenever $b^2 \le \frac{1}{4}$. We now prove that $b^2 = \frac{1}{4}$ is the \emph{exact sharp phase boundary} for $N = 4$ across anti-states of arbitrary rank.
+Theorem~\ref{thm:all_even_N} proves that $\ket{\psi_4(b)}$ admits an anti-state whenever $b^2 \le \frac{1}{4}$. We now prove that $b^2 = \frac{1}{4}$ is the \emph{exact sharp existence boundary} for $N = 4$ across anti-states of arbitrary rank.
 
 \begin{theorem}[Sharp $N = 4$ Anti-State Threshold]
 \label{thm:n4_sharp}
 For every $b \in (0, 1)$, the four-qubit GME pure state $\ket{\psi_4(b)}$ admits an anti-state (pure or mixed, of arbitrary rank) if and only if $b^2 \le \frac{1}{4}$.
-Specifically, define the $14$-term integer four-body Pauli operator
+Specifically, define the $14$-term integer four-body Pauli witness operator
 \begin{equation}
 \label{eq:W4_def}
-W_4 := -\sum_{1 \le i < j \le 3}(X_i X_j + Y_i Y_j)Z_{\mathrm{rest}}
+\Wwit := -\sum_{1 \le i < j \le 3}(X_i X_j + Y_i Y_j)Z_{\mathrm{rest}}
        + \sum_{i=1}^{3}(X_i X_4 - Y_i Y_4)Z_{\mathrm{rest}}
        + 2(XXXX - YYYY).
 \end{equation}
 Then:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
-\item On the odd-parity subspace $\Hodd$ (in the ordered basis $\ket{1000}$, $\ket{0100}$, $\ket{0010}$, $\ket{0111}$, $\ket{1011}$, $\ket{1101}$, $\ket{0001}$, $\ket{1110}$), $W_4|_{\Hodd}$ satisfies the exact positive semidefinite decomposition
+\item On the odd-parity subspace $\Hodd$ (in the ordered basis $\ket{1000}$, $\ket{0100}$, $\ket{0010}$, $\ket{0111}$, $\ket{1011}$, $\ket{1101}$, $\ket{0001}$, $\ket{1110}$), $\Wwit|_{\Hodd}$ satisfies the exact positive semidefinite decomposition
 \begin{equation}
 \label{eq:W4_sos}
-W_4\big|_{\Hodd} + 4I_8
+\Wwit\big|_{\Hodd} + 4I_8
 = \left[6\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \otimes \Bigl(I_3 - \frac{1}{3}J_3\Bigr)\right]
   \oplus 4\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \;\succeq\; 0,
 \end{equation}
-with exact characteristic polynomial $\det(\lambda I_8 - W_4|_{\Hodd}) = (\lambda + 4)^5(\lambda - 4)(\lambda - 8)^2$ and minimum eigenvalue $\lambda_{\min}(W_4|_{\Hodd}) = -4$.
+with exact characteristic polynomial $\det(\lambda I_8 - \Wwit|_{\Hodd}) = (\lambda + 4)^5(\lambda - 4)(\lambda - 8)^2$ and minimum eigenvalue $\lambda_{\min}(\Wwit|_{\Hodd}) = -4$.
 
 \item For every $b \in (0, 1)$,
 \begin{equation}
 \label{eq:W4_exp}
-\bra{\psi_4(b)}W_4\ket{\psi_4(b)} = 4\bigl(b^2 + \sqrt{3}\,b\sqrt{1 - b^2}\bigr),
+\bra{\psi_4(b)}\Wwit\ket{\psi_4(b)} = 4\bigl(b^2 + \sqrt{3}\,b\sqrt{1 - b^2}\bigr),
 \end{equation}
 which strictly exceeds $4$ if and only if $b^2 \in (\frac{1}{4}, 1)$. Consequently, no anti-state of $\ket{\psi_4(b)}$ exists for any $b^2 \in (\frac{1}{4}, 1)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Sufficiency for $b^2 \in (0, \frac{1}{4}]$ is Theorem~\ref{thm:all_even_N}(iii) at $N = 4$. For necessity, observe that every term in~\eqref{eq:W4_def} is a full four-body Pauli string (with an even number of $Y$ factors) and therefore commutes with $Z^{\otimes 4}$. If $\bar{\rho}$ is any anti-state of $\ket{\psi_4(b)}$, then $T_{ZZZZ}(\bar{\rho}) = -T_{ZZZZ}(\ketbra{\psi_4(b)}{\psi_4(b)}) = -1$, which forces $\supp(\bar{\rho}) \subseteq \Hodd$. Because $W_4$ is a real linear combination of four-body Pauli strings, Definition~\ref{def:antistate} implies
+Sufficiency for $b^2 \in (0, \frac{1}{4}]$ is Theorem~\ref{thm:all_even_N}(iii) at $N = 4$. For necessity, observe that every term in~\eqref{eq:W4_def} is a full four-body Pauli string containing an \emph{even number} ($2$ or $4$) of factors in $\{X, Y\}$, so every term commutes with $Z^{\otimes 4}$ and preserves $\Heven$ and $\Hodd$. If $\bar{\rho}$ is any anti-state of $\ket{\psi_4(b)}$, then $T_{ZZZZ}(\bar{\rho}) = -T_{ZZZZ}(\ketbra{\psi_4(b)}{\psi_4(b)}) = -1$, which forces $\supp(\bar{\rho}) \subseteq \Hodd$. Because $\Wwit$ is a real linear combination of four-body Pauli strings, Definition~\ref{def:antistate} implies
 \begin{equation}
 \label{eq:W4_duality}
-\bra{\psi_4(b)}W_4\ket{\psi_4(b)} = -\Tr(\bar{\rho}\,W_4) \le -\lambda_{\min}\bigl(W_4|_{\Hodd}\bigr).
+\bra{\psi_4(b)}\Wwit\ket{\psi_4(b)} = -\Tr(\bar{\rho}\,\Wwit) \le -\lambda_{\min}\bigl(\Wwit|_{\Hodd}\bigr).
 \end{equation}
 
-\textbf{Part (i).} We evaluate the action of the three groups of terms in $W_4$ on the ordered $8$-element basis of $\Hodd$, split into $V_1 = (\ket{1000}, \ket{0100}, \ket{0010})$, $V_3 = (\ket{0111}, \ket{1011}, \ket{1101})$ (ordered so the $k$-th vector of $V_3$ is the bitwise complement of the $k$-th vector of $V_1$), and $V_{\mathrm{rem}} = (\ket{0001}, \ket{1110})$:
+\textbf{Part (i).} We evaluate the action of the three groups of terms in $\Wwit$ on the ordered $8$-element basis of $\Hodd$, split into $V_1 = (\ket{1000}, \ket{0100}, \ket{0010})$, $V_3 = (\ket{0111}, \ket{1011}, \ket{1101})$ (ordered so the $k$-th vector of $V_3$ is the bitwise complement of the $k$-th vector of $V_1$), and $V_{\mathrm{rem}} = (\ket{0001}, \ket{1110})$:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
 \item \emph{First sum $-\sum_{1\le i<j\le 3}(X_i X_j + Y_i Y_j)Z_{\mathrm{rest}}$:} For $1 \le i < j \le 3$, $(X_i X_j + Y_i Y_j)Z_{\mathrm{rest}}$ annihilates $\ket{0001}$ and $\ket{1110}$ (since $X_i X_j + Y_i Y_j$ vanishes on $\ket{00}$ and $\ket{11}$, and acts as $+2$ on $\ket{10} \leftrightarrow \ket{01}$). On $V_1$, $Z_{\mathrm{rest}} = +1$; on $V_3$, $Z_k Z_4 = (-1)(-1) = +1$. Thus this sum contributes $-2(J_3 - I_3) = 2I_3 - 2J_3$ on $V_1$, $2I_3 - 2J_3$ on $V_3$, and $0$ on $V_{\mathrm{rem}}$ and between blocks.
 \item \emph{Second sum $+\sum_{i=1}^3(X_i X_4 - Y_i Y_4)Z_{\mathrm{rest}}$:} Notice that $(X_i X_4 - Y_i Y_4)$ vanishes on $\ket{10}$ and $\ket{01}$ (where $X_i X_4 = Y_i Y_4 = +1$) and acts as $+2$ on $\ket{00} \leftrightarrow \ket{11}$. Hence it annihilates $V_{\mathrm{rem}}$ and never mixes $V_1$ with $V_1$ or $V_3$ with $V_3$; between $V_1$ and $V_3$, for $j \ne k$ the unique qubit $i \in \{1,2,3\}\setminus\{j,k\}$ flips $\ket{e_j, 0} \leftrightarrow \ket{e_i \oplus e_j, 1}$ (which is the $k$-th vector of $V_3$, since $e_i \oplus e_j = 111 \oplus e_k$) with spectator $Z_j Z_k = (-1)(+1) = -1$. Thus this sum contributes $-2(J_3 - I_3)$ in both off-diagonal $V_1 \leftrightarrow V_3$ blocks and $0$ elsewhere.
@@ -432,15 +433,15 @@ Sufficiency for $b^2 \in (0, \frac{1}{4}]$ is Theorem~\ref{thm:all_even_N}(iii) 
 \end{itemize}
 Summing the three contributions yields the exact block matrix
 \begin{equation*}
-W_4\big|_{\Hodd}
+\Wwit\big|_{\Hodd}
 = \begin{pmatrix} 2I_3 - 2J_3 & 6I_3 - 2J_3 \\ 6I_3 - 2J_3 & 2I_3 - 2J_3 \end{pmatrix}
   \oplus \begin{pmatrix} 0 & 4 \\ 4 & 0 \end{pmatrix}.
 \end{equation*}
-Adding $4I_8$ immediately produces~\eqref{eq:W4_sos}. Since $\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$ has eigenvalues $\{0, 2\}$ and $I_3 - \frac{1}{3}J_3$ is a rank-$2$ orthogonal projector with eigenvalues $\{0, 1, 1\}$, the eigenvalues of $W_4|_{\Hodd} + 4I_8$ are $0$ ($\times 4$), $12$ ($\times 2$) on $V_1 \oplus V_3$ and $0$ ($\times 1$), $8$ ($\times 1$) on $V_{\mathrm{rem}}$. Subtracting $4$ yields exact eigenvalues $-4$ ($\times 5$), $+4$ ($\times 1$), and $+8$ ($\times 2$), giving $\det(\lambda I_8 - W_4|_{\Hodd}) = (\lambda + 4)^5(\lambda - 4)(\lambda - 8)^2$ and $\lambda_{\min}(W_4|_{\Hodd}) = -4$.
+Adding $4I_8$ immediately produces~\eqref{eq:W4_sos}. Since $\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$ has eigenvalues $\{0, 2\}$ and $I_3 - \frac{1}{3}J_3$ is a rank-$2$ orthogonal projector with eigenvalues $\{0, 1, 1\}$, the eigenvalues of $\Wwit|_{\Hodd} + 4I_8$ are $0$ ($\times 4$), $12$ ($\times 2$) on $V_1 \oplus V_3$ and $0$ ($\times 1$), $8$ ($\times 1$) on $V_{\mathrm{rem}}$. Subtracting $4$ yields exact eigenvalues $-4$ ($\times 5$), $+4$ ($\times 1$), and $+8$ ($\times 2$), giving $\det(\lambda I_8 - \Wwit|_{\Hodd}) = (\lambda + 4)^5(\lambda - 4)(\lambda - 8)^2$ and $\lambda_{\min}(\Wwit|_{\Hodd}) = -4$.
 
 \textbf{Part (ii).} Substituting~\eqref{eq:psi_T_ij}, \eqref{eq:psi_T_iNX}, and~\eqref{eq:psi_T_iNY} at $m = 3$ (and noting $T_{XXXX} = T_{YYYY} = 0$ on $\ket{\psi_4(b)}$) directly gives
 \begin{equation*}
-\bra{\psi_4(b)}W_4\ket{\psi_4(b)}
+\bra{\psi_4(b)}\Wwit\ket{\psi_4(b)}
 = -3 \cdot 2 \cdot \Bigl(-\frac{2b^2}{3}\Bigr) + 3 \cdot 2 \cdot \frac{2b\sqrt{1-b^2}}{\sqrt{3}}
 = 4\bigl(b^2 + \sqrt{3}\,b\sqrt{1-b^2}\bigr).
 \end{equation*}
@@ -451,7 +452,7 @@ For $b \in (0, 1)$, we have $1 - b^2 > 0$, so
 &\iff 3b^2(1 - b^2) - (1 - b^2)^2 = (1 - b^2)(4b^2 - 1) > 0
 \iff b^2 > \frac{1}{4}.
 \end{align*}
-Combining this with~\eqref{eq:W4_duality} and $-\lambda_{\min}(W_4|_{\Hodd}) = 4$ proves that no anti-state of $\ket{\psi_4(b)}$ exists for any $b^2 \in (\frac{1}{4}, 1)$.
+Combining this with~\eqref{eq:W4_duality} and $-\lambda_{\min}(\Wwit|_{\Hodd}) = 4$ proves that no anti-state of $\ket{\psi_4(b)}$ exists for any $b^2 \in (\frac{1}{4}, 1)$.
 \end{proof}
 
 \begin{corollary}[Analytical No-Anti-State Proof for $\ket{W_4}$]
@@ -460,37 +461,37 @@ The symmetric four-qubit $W$ state $\ket{W_4} = \frac{1}{2}(\ket{1000} + \ket{01
 \end{corollary}
 
 \begin{proof}
-Observe that $X_4\ket{\psi_4(\sqrt{3}/2)} = \frac{1}{2}(\ket{0001} + \ket{1000} + \ket{0100} + \ket{0010}) = \ket{W_4}$. Because local unitaries preserve the existence of anti-states (if $\bar{\rho}$ is an anti-state of $\rho$, then $U\bar{\rho}U^\dagger$ is an anti-state of $U\rho U^\dagger$), Theorem~\ref{thm:n4_sharp} at $b^2 = \frac{3}{4} > \frac{1}{4}$ applies directly, with explicit dual witness $X_4 W_4 X_4$ satisfying $\bra{W_4}X_4 W_4 X_4\ket{W_4} = 4(\frac{3}{4} + \sqrt{3}\cdot\frac{\sqrt{3}}{4}) = 6 > 4 = -\lambda_{\min}((X_4 W_4 X_4)|_{\Heven})$.
+Observe that $X_4\ket{\psi_4(\sqrt{3}/2)} = \frac{1}{2}(\ket{0001} + \ket{1000} + \ket{0100} + \ket{0010}) = \ket{W_4}$. Because local unitaries preserve the existence of anti-states (conjugation by any local unitary maps each traceless single-qubit Pauli operator within the real span of $\{X, Y, Z\}$, so if $\bar{\rho}$ is an anti-state of $\rho$, then $U\bar{\rho}U^\dagger$ is an anti-state of $U\rho U^\dagger$), Theorem~\ref{thm:n4_sharp} at $b^2 = \frac{3}{4} > \frac{1}{4}$ applies directly, with explicit dual witness $X_4 \Wwit X_4$ satisfying $\bra{W_4}X_4 \Wwit X_4\ket{W_4} = 4(\frac{3}{4} + \sqrt{3}\cdot\frac{\sqrt{3}}{4}) = 6 > 4 = -\lambda_{\min}((X_4 \Wwit X_4)|_{\Heven})$.
 \end{proof}
 
-Figure~\ref{fig:phase_diagram} illustrates the exact $N = 4$ phase transition at $b^2 = \frac{1}{4}$ alongside the all-even-$N$ critical boundary $b_*(N) = 1/\sqrt{N}$ and universal NPT eigenvalue upper bound~\eqref{eq:npt_eig_bound}.
+Figure~\ref{fig:phase_diagram} illustrates the exact $N = 4$ phase transition at $b^2 = \frac{1}{4}$ alongside the all-even-$N$ rational construction boundary $b_*(N) = 1/\sqrt{N}$ and universal NPT eigenvalue upper bound~\eqref{eq:npt_eig_bound}.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig1_phase_diagram.pdf}
-\caption{(a) Exact $N = 4$ anti-state existence phase diagram for $\ket{\psi_4(b)}$ across $b^2 \in (0, 1)$, showing the analytical witness curve $\bra{\psi_4(b)}W_4\ket{\psi_4(b)} = 4(b^2 + \sqrt{3}\,b\sqrt{1-b^2})$ (solid line), the odd-parity dual ceiling $-\lambda_{\min}(W_4|_{\Hodd}) = 4$ (dashed line), the exact existence phase $b^2 \in (0, \frac{1}{4}]$ (Theorem~\ref{thm:all_even_N}), the certified non-existence phase $b^2 \in (\frac{1}{4}, 1)$ (Theorem~\ref{thm:n4_sharp}), and the symmetric Dicke point $\ket{W_4}$ at $b^2 = \frac{3}{4}$ where $\langle W_4 \rangle = 6$ (Corollary~\ref{cor:W4}). (b) All-even-$N$ rational critical boundary $b_*(N) = 1/\sqrt{N}$ and universal $2\times 2$ partial-transpose negative eigenvalue bound $\lambda_-(N, 1/\sqrt{N})$ from~\eqref{eq:npt_eig_bound} for even $N \in \{4, \dots, 20\}$. All curves were evaluated at $50$-digit precision via \texttt{mpmath}.}
+\caption{(a) Exact $N = 4$ anti-state existence phase diagram for $\ket{\psi_4(b)}$ across $b^2 \in (0, 1)$, showing the analytical witness curve $\bra{\psi_4(b)}\Wwit\ket{\psi_4(b)} = 4(b^2 + \sqrt{3}\,b\sqrt{1-b^2})$ (solid line), the odd-parity dual ceiling $-\lambda_{\min}(\Wwit|_{\Hodd}) = 4$ (dashed line), the exact existence phase $b^2 \in (0, \frac{1}{4}]$ (Theorem~\ref{thm:all_even_N}), the certified non-existence phase $b^2 \in (\frac{1}{4}, 1)$ (Theorem~\ref{thm:n4_sharp}), and the symmetric Dicke point $\ket{W_4}$ at $b^2 = \frac{3}{4}$ where $\langle \Wwit \rangle = 6$ (Corollary~\ref{cor:W4}). (b) All-even-$N$ rational construction boundary $b_*(N) = 1/\sqrt{N}$ and universal $2\times 2$ partial-transpose negative eigenvalue upper bound $\lambda_-(N, 1/\sqrt{N})$ from~\eqref{eq:npt_eig_bound} for even $N \in \{4, \dots, 20\}$. All curves were evaluated at $50$-digit working precision via \texttt{mpmath}.}
 \label{fig:phase_diagram}
 \end{figure}
 
-\section{Exact Minimal-Rank Dichotomy at \texorpdfstring{$N = 4$}{N = 4} and Analytical Rank-\texorpdfstring{$3$}{3} GME State}
+\section{Pure-Anti-State Impossibility, Boundary Rank-\texorpdfstring{$2$}{2} Anti-State, and Analytical Rank-\texorpdfstring{$3$}{3} GME State at \texorpdfstring{$N = 4$}{N = 4}}
 \label{sec:n4_rank}
 
-At $b = \frac{1}{2}$, Theorem~\ref{thm:all_even_N}(iv) gives a rank-$3$ anti-state $\bar{\rho}_4(\frac{1}{2})$, producing a rank-$4$ GME mixture $\rho_{\mathrm{mix},4}(\frac{1}{2})$. A natural question is what the \emph{minimum possible rank} of an anti-state of $\ket{\psi_4(b)}$ is. Theorem~\ref{thm:n4_rank_dichotomy} settles this completely: rank~$1$ (pure anti-states) is impossible for every $b \in (0, 1)$, while rank~$2$ is achieved analytically at $b = \frac{1}{2}$, yielding the first analytical rank-$3$ four-qubit GME state without four-partite correlations.
+At $b = \frac{1}{2}$, Theorem~\ref{thm:all_even_N}(iv) yields a rank-$3$ anti-state $\bar{\rho}_4(\frac{1}{2})$ and a rank-$4$ GME mixture $\rho_{\mathrm{mix},4}(\frac{1}{2})$. Theorem~\ref{thm:n4_rank_dichotomy} establishes a uniform rank-$1$ obstruction across all $b \in (0, 1)$ (so every anti-state of $\ket{\psi_4(b)}$ has rank at least~$2$) and attains the exact minimum rank~$2$ analytically at the boundary $b = \frac{1}{2}$, yielding the first analytical rank-$3$ four-qubit GME state without four-partite correlations.
 
-\begin{theorem}[Minimal-Rank Dichotomy and Analytical Rank-$3$ GME State at $N = 4$]
+\begin{theorem}[Pure Impossibility, Boundary Rank-$2$ Anti-State, and Analytical Rank-$3$ GME State at $N = 4$]
 \label{thm:n4_rank_dichotomy}
 Let $\omega := e^{2\pi i/3} = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
-\item \textup{(Impossibility of pure anti-states.)} For every $b \in (0, 1)$, $\ket{\psi_4(b)}$ admits \emph{no pure (rank-$1$) anti-state} $\ketbra{\phi}{\phi}$.
+\item \textup{(Uniform impossibility of pure anti-states.)} For every $b \in (0, 1)$, $\ket{\psi_4(b)}$ admits \emph{no pure (rank-$1$) anti-state} $\ketbra{\phi}{\phi}$. Consequently, every anti-state of $\ket{\psi_4(b)}$ has rank at least~$2$.
 
-\item \textup{(Exact rank-$2$ anti-state at $b = \frac{1}{2}$.)} Define the two orthonormal vectors in $V_1 \oplus V_3 \subset \Hodd$:
+\item \textup{(Exact minimal rank-$2$ anti-state at $b = \frac{1}{2}$.)} Define the two orthonormal vectors in $V_1 \oplus V_3 \subset \Hodd$:
 \begin{align}
 \ket{w_0} &:= \frac{1}{\sqrt{6}}\bigl(\ket{1000} + \ket{0100} + \ket{0010} + \ket{0111} + \ket{1011} + \ket{1101}\bigr), \label{eq:w0_def} \\
 \ket{z}   &:= \frac{1}{\sqrt{6}}\bigl(\ket{1000} + \omega\ket{0100} + \omega^2\ket{0010} - \ket{0111} - \omega\ket{1011} - \omega^2\ket{1101}\bigr). \label{eq:z_def}
 \end{align}
-Then the rank-$2$ density matrix $\bar{\rho}_4^{(2)} := \frac{1}{2}\ketbra{w_0}{w_0} + \frac{1}{2}\ketbra{z}{z}$ is an exact anti-state of $\ket{\psi_4(\frac{1}{2})}$ across all $81$ four-body Pauli strings.
+Then the rank-$2$ density matrix $\bar{\rho}_4^{(2)} := \frac{1}{2}\ketbra{w_0}{w_0} + \frac{1}{2}\ketbra{z}{z}$ is an exact anti-state of $\ket{\psi_4(\frac{1}{2})}$ across all $81$ four-body Pauli strings. Together with part~(a), the minimum anti-state rank of $\ket{\psi_4(\frac{1}{2})}$ is exactly~$2$.
 
-\item \textup{(Analytical rank-$3$ GME state, exact projector witness, and white-noise robustness.)} The equal mixture
+\item \textup{(Analytical rank-$3$ GME state, exact projector witness, and witness white-noise threshold.)} The equal mixture
 \begin{equation}
 \label{eq:rho_rank3}
 \rho_{\mathrm{mix}, 4}^{(3)}
@@ -501,7 +502,13 @@ has exact rank~$3$ and $T_{j_1 j_2 j_3 j_4}(\rho_{\mathrm{mix}, 4}^{(3)}) = 0$ f
 \label{eq:W_GME}
 W_{\mathrm{GME}} := \frac{11}{12}I_{16} - P_3
 \end{equation}
-is a valid GME witness: $\Tr(W_{\mathrm{GME}}\sigma) \ge 0$ for every four-qubit biseparable state $\sigma$ (with $\frac{11}{12}$ exact and attained on cut $1:234$ by $\ket{\psi_4(\frac{1}{2})}$), whereas $\Tr(W_{\mathrm{GME}}\rho_{\mathrm{mix},4}^{(3)}) = -\frac{1}{12} < 0$. Consequently, the white-noise mixture $\rho_p := (1-p)\rho_{\mathrm{mix},4}^{(3)} + p\frac{I_{16}}{16}$ has vanishing four-partite correlations and remains genuinely four-partite entangled for all $0 \le p < p_* := \frac{4}{39}$.
+is a valid GME witness: $\Tr(W_{\mathrm{GME}}\sigma) \ge 0$ for every four-qubit biseparable state $\sigma$, with the constant $\frac{11}{12}$ exact and attained on cut $1:234$ by the bi-product state
+\begin{equation}
+\label{eq:phi_star}
+\ket{\phi_*} := \ket{0}_1 \otimes \frac{3\ket{000} + \ket{101} + \ket{011}}{\sqrt{11}}_{234},
+\qquad \bra{\phi_*}P_3\ket{\phi_*} = \frac{11}{12},
+\end{equation}
+whereas $\Tr(W_{\mathrm{GME}}\rho_{\mathrm{mix},4}^{(3)}) = -\frac{1}{12} < 0$. Consequently, the white-noise mixture $\rho_p := (1-p)\rho_{\mathrm{mix},4}^{(3)} + p\frac{I_{16}}{16}$ has vanishing four-partite correlations and is certified to be genuinely four-partite entangled by $W_{\mathrm{GME}}$ for all $0 \le p < p_* := \frac{4}{39}$ (where $p_* = \frac{4}{39}$ is the exact detection threshold of the witness $W_{\mathrm{GME}}$).
 \end{enumerate}
 \end{theorem}
 
@@ -512,7 +519,7 @@ For any bitstring $x \in \{0, 1\}^4$ and its bitwise complement $\bar{x} = x \op
 \begin{equation*}
 \ketbra{x}{\bar{x}} = \bigotimes_{r=1}^{4} \frac{X_r + (-1)^{x_r} i Y_r}{2} \;\in\; \spanop_{\mathbb{C}}\{X, Y\}^{\otimes 4}.
 \end{equation*}
-By Theorem~\ref{thm:all_even_N}(ii), every weight-$4$ Pauli string $P \in \{X, Y\}^{\otimes 4}$ vanishes on $\ket{\psi_4(b)}$, hence also vanishes on $\ket{\phi}$. Taking the linear combination gives $\braket{\bar{x}}{\phi}\braket{\phi}{x} = \Tr(\ketbra{\phi}{\phi}\ketbra{x}{\bar{x}}) = 0$ for all $x \in \{0, 1\}^4$. In particular, $v_k \bar{u}_k = 0$ for $k \in \{1, 2, 3\}$, so $u_k = 0$ or $v_k = 0$ for each $k \in \{1, 2, 3\}$.
+By Theorem~\ref{thm:all_even_N}(ii), every weight-$4$ Pauli string $P \in \{X, Y\}^{\otimes 4}$ has expectation~$0$ on $\ket{\psi_4(b)}$, hence also on $\ket{\phi}$. Taking the linear combination gives $\braket{\bar{x}}{\phi}\braket{\phi}{x} = \Tr(\ketbra{\phi}{\phi}\ketbra{x}{\bar{x}}) = 0$ for all $x \in \{0, 1\}^4$. In particular, $v_k \bar{u}_k = 0$ for $k \in \{1, 2, 3\}$, so $u_k = 0$ or $v_k = 0$ for each $k \in \{1, 2, 3\}$.
 
 Next, for each $i \in \{1, 2, 3\}$ with $\{j, k\} = \{1, 2, 3\}\setminus\{i\}$, recall from the proof of Theorem~\ref{thm:n4_sharp}(i) that the operator $\frac{1}{2}(Y_i Y_4 - X_i X_4)Z_j Z_k$ annihilates the pairs $\{\ket{e_i, 0}, \ket{0001}\}$ and $\{\ket{\overline{e_i, 0}}, \ket{1110}\}$ (eliminating $u_4$ and $v_4$ identically) and acts as $+1$ on $\{\ket{e_j, 0} \leftrightarrow \ket{e_i \oplus e_j, 1}\}$ and $\{\ket{e_k, 0} \leftrightarrow \ket{e_i \oplus e_k, 1}\}$. Taking the expectation on $\ket{\phi}$ yields
 \begin{equation*}
@@ -526,22 +533,18 @@ Because $\ket{\phi}$ is an anti-state of $\ket{\psi_4(b)}$, \eqref{eq:psi_T_iNX}
 \end{equation*}
 However, since $u_r = 0$ or $v_r = 0$ for each $r \in \{1, 2, 3\}$, the pigeonhole principle forces at least two indices $j < k$ in $\{1, 2, 3\}$ to satisfy either $u_j = u_k = 0$ or $v_j = v_k = 0$; in either case $u_j \bar{v}_k + u_k \bar{v}_j = 0$, a contradiction.
 
-\textbf{Part (b).} Orthonormality of $\ket{w_0}$ and $\ket{z}$ follows immediately from $1 + \omega + \omega^2 = 0$. Comparing $\bar{\rho}_4^{(2)}$ to the real $S_3$-symmetric rank-$3$ anti-state $\bar{\rho}_4(\frac{1}{2})$ of Theorem~\ref{thm:all_even_N}(iii) (whose entries in $V_1 \oplus V_3$ are $\alpha = \frac{1}{6}$, $\epsilon = \frac{1}{6}$, $\beta = \delta = \frac{1}{24}$, $\gamma = \frac{1}{8}$), observe that $\ket{z^*}$ is the complex conjugate of $\ket{z}$, and the spectral decomposition of $\bar{\rho}_4(\frac{1}{2})$ on $V_1 \oplus V_3$ is in fact
+\textbf{Part (b).} Orthonormality of $\ket{w_0}$, $\ket{z}$, and the complex conjugate $\ket{z^*}$ follows immediately from $1 + \omega + \omega^2 = 0$. The real $S_3$-permutation-invariant rank-$3$ anti-state $\bar{\rho}_4(\frac{1}{2})$ of Theorem~\ref{thm:all_even_N}(iii) (with entries $\alpha = \epsilon = \frac{1}{6}$, $\beta = \delta = \frac{1}{24}$, $\gamma = \frac{1}{8}$ on $V_1 \oplus V_3$) has the exact spectral decomposition
 \begin{equation}
 \label{eq:r3_vs_r2}
 \bar{\rho}_4\Bigl(\frac{1}{2}\Bigr) = \frac{1}{2}\ketbra{w_0}{w_0} + \frac{1}{4}\ketbra{z}{z} + \frac{1}{4}\ketbra{z^*}{z^*}.
 \end{equation}
-Hence the difference $\Delta := \bar{\rho}_4^{(2)} - \bar{\rho}_4(\frac{1}{2}) = \frac{1}{4}(\ketbra{z}{z} - \ketbra{z^*}{z^*})$ is purely imaginary and skew-symmetric: $\Delta^T = -\Delta = \Delta^*$. Therefore:
-\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-\item For every four-body Pauli string $P$ with an \emph{even} number of $Y$ factors, $P$ is real symmetric, so $\Tr(\Delta P) = 0$ identically; hence $T_P(\bar{\rho}_4^{(2)}) = T_P(\bar{\rho}_4(\frac{1}{2})) = -T_P(\ketbra{\psi_4(\frac{1}{2})}{\psi_4(\frac{1}{2})})$.
-\item For every four-body Pauli string $P$ with an \emph{odd} number of $Y$ factors, $P$ is purely imaginary skew-symmetric. To show $\Tr(\Delta P) = 0$, note that on $V_1 \oplus V_3$ (ordered as $\ket{1000}$, $\ket{0100}$, $\ket{0010}$, $\ket{0111}$, $\ket{1011}$, $\ket{1101}$), the matrix $\ketbra{z}{z} - \ketbra{z^*}{z^*}$ has block form $\bigl(\begin{smallmatrix} K & -K \\ -K & K \end{smallmatrix}\bigr)$, where $K = \frac{i\sqrt{3}}{6}\bigl(\begin{smallmatrix} 0 & -1 & 1 \\ 1 & 0 & -1 \\ -1 & 1 & 0 \end{smallmatrix}\bigr)$ satisfies $K_{kk} = 0$ and $K_{ij} = -K_{ji}$. Every nonzero entry of $\Delta$ therefore connects pairs at Hamming distance $2$:
-  \begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
-  \item For weight-$4$ strings with $1$ or $3$ factors of $Y$, every matrix entry connects complementary basis states (Hamming distance $4$), where $K_{kk} = 0$, so $\Tr(\Delta P) = 0$.
-  \item For $X_i Y_j Z_{\mathrm{rest}}$ ($1 \le i \ne j \le 3$), the $V_1$ pair $\{\ket{e_i, 0}, \ket{e_j, 0}\}$ has $(Z_k, Z_4) = (+1, +1)$ ($Z_{\mathrm{rest}} = +1$) and weight $K_{ij}$, whereas the $V_3$ pair $\{\ket{e_i \oplus e_k, 1}, \ket{e_j \oplus e_k, 1}\}$ ($k \notin \{i, j\}$) has $(Z_k, Z_4) = (-1, -1)$ ($Z_{\mathrm{rest}} = +1$) and weight $K_{ji} = -K_{ij}$ (since $e_i \oplus e_k$ is the complement of $e_j$, indexed at position $j$ in $V_3$, and $e_j \oplus e_k$ is indexed at position $i$ in $V_3$). Their contributions cancel identically: $K_{ij} + K_{ji} = 0$.
-  \item For $X_i Y_4 Z_{\mathrm{rest}}$ and $Y_i X_4 Z_{\mathrm{rest}}$ ($i \in \{1, 2, 3\}$, $\{j, k\} = \{1, 2, 3\}\setminus\{i\}$), the two contributing $V_1 \leftrightarrow V_3$ pairs are $\{\ket{e_j, 0}, \ket{e_i \oplus e_j, 1}\}$ (weight $-K_{jk}$) and $\{\ket{e_k, 0}, \ket{e_i \oplus e_k, 1}\}$ (weight $-K_{kj} = +K_{jk}$). Both pairs have $Z_{\mathrm{rest}} = -1$ and identical Pauli phase on qubits $(i, 4)$, so their sum is proportional to $(-K_{jk}) + (-K_{kj}) = 0$.
-  \end{enumerate}
-\end{itemize}
-Thus $T_P(\bar{\rho}_4^{(2)}) = -T_P(\ketbra{\psi_4(\frac{1}{2})}{\psi_4(\frac{1}{2})})$ for all $81$ four-body Pauli strings.
+Consider the four-qubit spin-flip antiunitary $\Theta := Y^{\otimes 4} K$, where $K$ is complex conjugation in the computational basis. On every single-qubit Pauli $\sigma_j \in \{X, Y, Z\}$, $Y \sigma_j^* Y = -\sigma_j$; hence for every four-body Pauli string $P = \sigma_{j_1}\otimes\sigma_{j_2}\otimes\sigma_{j_3}\otimes\sigma_{j_4}$, we have $\Theta P \Theta^{-1} = (-1)^4 P = +P$, which implies $T_P(\Theta \sigma \Theta^{-1}) = T_P(\sigma)$ for every four-qubit state $\sigma$. On any odd-parity computational basis state $\ket{x}$ ($|x| \in \{1, 3\}$), $Y^{\otimes 4}\ket{x} = (-1)^{|x|}\ket{\bar{x}} = -\ket{\bar{x}}$; applying $\Theta$ to $\ket{z}$ in~\eqref{eq:z_def} therefore gives
+\begin{equation*}
+\Theta\ket{z} = Y^{\otimes 4}\ket{z^*}
+= \frac{1}{\sqrt{6}}\bigl(-\ket{0111} - \omega^2\ket{1011} - \omega\ket{1101} + \ket{1000} + \omega^2\ket{0100} + \omega\ket{0010}\bigr)
+= \ket{z^*}.
+\end{equation*}
+Consequently $T_P(\ketbra{z^*}{z^*}) = T_P(\Theta\ketbra{z}{z}\Theta^{-1}) = T_P(\ketbra{z}{z})$ for all $81$ four-body Pauli strings $P$. Replacing $\frac{1}{4}\ketbra{z}{z} + \frac{1}{4}\ketbra{z^*}{z^*}$ by $\frac{1}{2}\ketbra{z}{z}$ in~\eqref{eq:r3_vs_r2} preserves every component of the four-body correlation tensor, proving $T_P(\bar{\rho}_4^{(2)}) = T_P(\bar{\rho}_4(\frac{1}{2})) = -T_P(\ketbra{\psi_4(\frac{1}{2})}{\psi_4(\frac{1}{2})})$ for all $81$ strings.
 
 \textbf{Part (c).} Because $\ket{\psi_4(\frac{1}{2})} \in \Heven$ and $\ket{w_0}, \ket{z} \in \Hodd$ are pairwise orthonormal, $\rho_{\mathrm{mix},4}^{(3)}$ has exact rank $3$, range $\operatorname{Im}(P_3)$, and $T \equiv 0$. To prove that $W_{\mathrm{GME}} = \frac{11}{12}I_{16} - P_3$ is non-negative on all biseparable states, by convexity it suffices to show $\bra{\phi}P_3\ket{\phi} \le \frac{11}{12}$ for every unit bi-product state $\ket{\phi} = \ket{\alpha}_A \otimes \ket{\beta}_B$ across every one of the seven nontrivial bipartitions $A : B$ of $\{1, 2, 3, 4\}$. For any fixed cut $A : B$,
 \begin{equation}
@@ -581,7 +584,7 @@ Using $|5c_1 + 4c_2|^2 = 25x_1 + 16x_2 + 40r$, the linear terms $\pm\frac{5}{9}x
 = 144\det G_1 - 11(x_0 + x_1 + x_2)^2
 = 18x_0 x_2 + 25(x_1 - x_2)^2 + 36x_1 x_2 + 64y^2 \ge 0.
 \end{equation}
-Since $\Tr(G_1) = 1$, $\lambda_+(1 - \lambda_+) = \det G_1 \ge \frac{11}{144} = \frac{11}{12}\cdot\frac{1}{12}$, hence $\lambda_{\max}(G_1) \le \frac{11}{12}$, with equality at $(c_0, c_1, c_2) = (1, 0, 0)$.
+Since $\Tr(G_1) = 1$, $\lambda_+(1 - \lambda_+) = \det G_1 \ge \frac{11}{144} = \frac{11}{12}\cdot\frac{1}{12}$, hence $\lambda_{\max}(G_1) \le \frac{11}{12}$. Equality in~\eqref{eq:sos_cut1} holds at the range vector $(c_0, c_1, c_2) = (1, 0, 0)$, i.e., $\ket{u} = \ket{\psi_4(\frac{1}{2})} = \sqrt{\frac{11}{12}}\,\ket{\phi_*} + \frac{1}{\sqrt{12}}\,\ket{1}_1\ket{001}_{234}$, whose dominant Schmidt bi-product state across cut $1:234$ is precisely $\ket{\phi_*}$ in~\eqref{eq:phi_star}. Because $\ket{\phi_*} \in \Heven$ is orthogonal to both $\ket{w_0}, \ket{z} \in \Hodd$, we have $\bra{\phi_*}P_3\ket{\phi_*} = |\braket{\psi_4(\frac{1}{2})}{\phi_*}|^2 = \frac{11}{12}$, proving that $\frac{11}{12}$ is exact and attained by the biseparable pure state $\ketbra{\phi_*}{\phi_*}$.
 
 \item \emph{Cut $12:34$ (and $C_3$-equivalent cuts $13:24$, $14:23$).} Expanding $\ket{u} = \sum_{a,b\in\{0,1\}} \ket{ab}_{12} \otimes \ket{\phi_{ab}}_{34}$ gives four explicit vectors on qubits $3, 4$:
 \begin{align*}
@@ -610,11 +613,11 @@ By~\eqref{eq:proj_variational}, $\Tr(W_{\mathrm{GME}}\sigma) \ge 0$ for every bi
 \end{equation*}
 \end{proof}
 
-Table~\ref{tab:n4_summary} and Figure~\ref{fig:rank3_profile} summarize the exact witness values, orbit-wise Schmidt bounds, and full partial-transpose spectra of $\rho_{\mathrm{mix},4}^{(3)}$ across all seven bipartitions.
+Table~\ref{tab:n4_summary} and Figure~\ref{fig:rank3_profile} summarize the exact witness values, orbit-wise Schmidt bounds, and minimum partial-transpose eigenvalues of $\rho_{\mathrm{mix},4}^{(3)}$ across all seven bipartitions.
 
 \begin{table}[t]
 \centering
-\caption{Exact analytical bounds and $55$-digit numerical benchmarks (rounded to $10$ significant digits) for the $N = 4$ dual witness $W_4$ (Theorem~\ref{thm:n4_sharp}) and the rank-$3$ GME state $\rho_{\mathrm{mix},4}^{(3)}$ (Theorem~\ref{thm:n4_rank_dichotomy}).}
+\caption{Exact analytical bounds and $55$-digit working-precision numerical evaluations (rounded to $10$ significant digits) for the $N = 4$ dual witness $\Wwit$ (Theorem~\ref{thm:n4_sharp}) and the rank-$3$ GME state $\rho_{\mathrm{mix},4}^{(3)}$ (Theorem~\ref{thm:n4_rank_dichotomy}).}
 \label{tab:n4_summary}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
@@ -622,19 +625,19 @@ Table~\ref{tab:n4_summary} and Figure~\ref{fig:rank3_profile} summarize the exac
 \toprule
 Quantity & Exact formula & Exact value & $55$-digit decimal \\
 \midrule
-$\bra{\psi_4(b)}W_4\ket{\psi_4(b)}$ at $b^2 = \frac{1}{4}$ & $4(b^2 + \sqrt{3}\,b\sqrt{1-b^2})$ & $4$ & $4.000000000$ \\
-$\bra{\psi_4(b)}W_4\ket{\psi_4(b)}$ at $b^2 = \frac{1}{2}$ & $2 + 2\sqrt{3}$ & $2 + 2\sqrt{3}$ & $5.464101615$ \\
-$\bra{\psi_4(b)}W_4\ket{\psi_4(b)}$ at $b^2 = \frac{3}{4}$ ($\ket{W_4}$) & $4(\frac{3}{4} + \frac{3}{4})$ & $6$ & $6.000000000$ \\
-$\bra{\psi_4(b)}W_4\ket{\psi_4(b)}$ at $b^2 = \frac{9}{10}$ & $\frac{18}{5} + \frac{6\sqrt{3}}{5}$ & $\frac{18 + 6\sqrt{3}}{5}$ & $5.678460969$ \\
+$\bra{\psi_4(b)}\Wwit\ket{\psi_4(b)}$ at $b^2 = \frac{1}{4}$ & $4(b^2 + \sqrt{3}\,b\sqrt{1-b^2})$ & $4$ & $4.000000000$ \\
+$\bra{\psi_4(b)}\Wwit\ket{\psi_4(b)}$ at $b^2 = \frac{1}{2}$ & $2 + 2\sqrt{3}$ & $2 + 2\sqrt{3}$ & $5.464101615$ \\
+$\bra{\psi_4(b)}\Wwit\ket{\psi_4(b)}$ at $b^2 = \frac{3}{4}$ ($\ket{W_4}$) & $4(\frac{3}{4} + \frac{3}{4})$ & $6$ & $6.000000000$ \\
+$\bra{\psi_4(b)}\Wwit\ket{\psi_4(b)}$ at $b^2 = \frac{9}{10}$ & $\frac{18}{5} + \frac{6\sqrt{3}}{5}$ & $\frac{18 + 6\sqrt{3}}{5}$ & $5.678460969$ \\
 \midrule
 Cut $4:123$ Schmidt bound on $\operatorname{Im}(P_3)$ & $\lambda_{\max}(G_4) \le \frac{3}{4}$ & $\frac{3}{4}$ & $0.7500000000$ \\
 Cuts $1:234$, $2:134$, $3:124$ Schmidt bound & $\lambda_{\max}(G_1) \le \frac{11}{12}$ & $\frac{11}{12}$ & $0.9166666667$ \\
 Cuts $12:34$, $13:24$, $14:23$ purity bound & $\lambda_{\max}(G_{12}) \le \sqrt{\frac{13}{18}}$ & $\sqrt{\frac{13}{18}}$ & $0.8498365856$ \\
-White-noise threshold $p_*$ for $W_{\mathrm{GME}}$ & $\frac{4}{39}$ & $\frac{4}{39}$ & $0.1025641026$ \\
+Witness $W_{\mathrm{GME}}$ white-noise threshold $p_*$ & $\frac{4}{39}$ & $\frac{4}{39}$ & $0.1025641026$ \\
 \midrule
-$\lambda_{\min}((\rho_{\mathrm{mix},4}^{(3)})^{T_{1}})$ ($1:234$, $2:134$, $3:124$) & exact $16\times 16$ Hermitian PT & numerical & $-0.09594898491$ \\
-$\lambda_{\min}((\rho_{\mathrm{mix},4}^{(3)})^{T_{12}})$ ($12:34$, $13:24$, $14:23$) & exact $16\times 16$ Hermitian PT & numerical & $-0.1407753767$ \\
-$\lambda_{\min}((\rho_{\mathrm{mix},4}^{(3)})^{T_{4}})$ ($4:123$) & exact $16\times 16$ Hermitian PT & numerical & $-0.1628469547$ \\
+$\lambda_{\min}((\rho_{\mathrm{mix},4}^{(3)})^{T_{1}})$ ($1:234$, $2:134$, $3:124$) & $16\times 16$ Hermitian PT & numerical & $-0.09594898491$ \\
+$\lambda_{\min}((\rho_{\mathrm{mix},4}^{(3)})^{T_{12}})$ ($12:34$, $13:24$, $14:23$) & $16\times 16$ Hermitian PT & numerical & $-0.1407753767$ \\
+$\lambda_{\min}((\rho_{\mathrm{mix},4}^{(3)})^{T_{4}})$ ($4:123$) & $16\times 16$ Hermitian PT & numerical & $-0.1628469547$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -642,18 +645,18 @@ $\lambda_{\min}((\rho_{\mathrm{mix},4}^{(3)})^{T_{4}})$ ($4:123$) & exact $16\ti
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig2_rank3_gme_profile.pdf}
-\caption{(a) Analytical upper bounds on the largest squared Schmidt coefficient $\lambda_{\max}(\Tr_B\ketbra{u}{u})$ over all unit vectors $\ket{u} \in \operatorname{Im}(P_3)$ across the three $C_3$-orbits of four-qubit bipartitions: $\frac{3}{4}$ ($4:123$), $\sqrt{13/18} \approx 0.8498$ ($12:34$, $13:24$, $14:23$), and the exact maximum $\frac{11}{12} \approx 0.9167$ ($1:234$, $2:134$, $3:124$), certifying $W_{\mathrm{GME}} = \frac{11}{12}I_{16} - P_3$. (b) Exact $55$-digit minimum partial-transpose eigenvalues of $\rho_{\mathrm{mix},4}^{(3)}$ across all seven bipartitions (all strictly negative) compared with the universal $2\times 2$ minor upper bound $\lambda_-(4, \frac{1}{2}) = (1-\sqrt{10})/24 \approx -0.0901$.}
+\caption{(a) Analytical upper bounds on the largest squared Schmidt coefficient $\lambda_{\max}(\Tr_B\ketbra{u}{u})$ over all unit vectors $\ket{u} \in \operatorname{Im}(P_3)$ across the three $C_3$-orbits of four-qubit bipartitions: $\frac{3}{4}$ ($4:123$), $\sqrt{13/18} \approx 0.8498$ ($12:34$, $13:24$, $14:23$), and the exact maximum $\frac{11}{12} \approx 0.9167$ ($1:234$, $2:134$, $3:124$), certifying $W_{\mathrm{GME}} = \frac{11}{12}I_{16} - P_3$. (b) Minimum partial-transpose eigenvalues of $\rho_{\mathrm{mix},4}^{(3)}$ across all seven bipartitions (evaluated numerically at $55$-digit working precision, all strictly negative) compared with the universal $2\times 2$ minor upper bound $\lambda_-(4, \frac{1}{2}) = (1-\sqrt{10})/24 \approx -0.0901$.}
 \label{fig:rank3_profile}
 \end{figure}
 
 \section{Multi-Layer Independent Verification and Exact Coverage Scope}
 \label{sec:verification}
 
-Every mathematical theorem in Sections~\ref{sec:all_even_N} through~\ref{sec:n4_rank} is proved completely analytically without reliance on floating-point approximations or discrete grids. To eliminate algebraic, sign, and transcription errors, we maintain four independent verification layers in the companion repository, with strict separation between exact symbolic certificates, high-precision numerical evaluations, and formal machine-checked proofs (Table~\ref{tab:coverage}).
+Every mathematical theorem in Sections~\ref{sec:all_even_N} through~\ref{sec:n4_rank} is proved completely analytically without reliance on floating-point approximations or discrete grids. To eliminate algebraic, sign, and transcription errors, we maintain four independent verification layers in the companion repository, with strict separation between finite-instance exact symbolic certificates, working-precision numerical evaluations, and formal machine-checked algebraic identities (Table~\ref{tab:coverage}).
 
 \begin{table}[t]
 \centering
-\caption{Exact verification coverage across the four independent layers of the companion repository, distinguishing universal analytical and formal proofs from finite-instance exact certificates and high-precision numerical checks.}
+\caption{Exact verification coverage across the four independent layers of the companion repository, distinguishing universal analytical and formal proofs from finite-instance exact certificates and working-precision numerical evaluations.}
 \label{tab:coverage}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -665,29 +668,29 @@ Every mathematical theorem in Sections~\ref{sec:all_even_N} through~\ref{sec:n4_
 \toprule
 Layer & Tool / Artifact & Exact scope verified & Explicit boundary \\
 \midrule
-Layer~1: Zero-float exact certificates & \texttt{verify\_zero\_float.py} (Python \texttt{Fraction}, $\mathbb{Q}(\zeta_{12})$, AST $(0,0,0)$) & C1: $S_m$-irrep positivity on $N \in \{4,6,8,10,12,16,20,50,100\}$, $u \in \{0,\frac{1}{4},\frac{1}{2},\frac{3}{4},1\}$; C2: all $3^N$ Pauli strings and exact $\mathrm{LDL}^T$ PSD/rank at $N \in \{4,6,8\}$ ($81$, $729$, $6561$ strings); C3: exact $14$-term $W_4$ char.\ poly.\ at $9$ points and shifted $\mathrm{LDL}^T$; C4: all $81$ Paulis of $\bar{\rho}_4^{(2)}$ over $\mathbb{Q}(\zeta_{12})$ and $W_{\mathrm{GME}}$; C5: exact NPT minor and GME separation on $N \in \{4,\dots,100\}$. & Audits concrete finite instances with zero floating-point operations; universal all-even-$N$ statements are proved analytically (Theorems~\ref{thm:all_even_N} and~\ref{thm:all_even_N_gme}) and algebraically in Layer~4. \\
+Layer~1: Zero-float exact certificates & \texttt{verify\_zero\_float.py} (Python \texttt{Fraction}, $\mathbb{Q}(\zeta_{12})$, AST $(0,0,0)$) & C1: $S_m$-irrep positivity on $N \in \{4,6,8,10,12,16,20,50,100\}$, $u \in \{0,\frac{1}{4},\frac{1}{2},\frac{3}{4},1\}$; C2: all $3^N$ Pauli strings and exact $\mathrm{LDL}^T$ PSD/rank at $b = 1/\sqrt{N}$ for $N \in \{4,6,8\}$ ($81$, $729$, $6561$ strings); C3: exact $14$-term $\Wwit$ char.\ poly.\ at $9$ points and shifted $\mathrm{LDL}^T$; C4: all $81$ Paulis of $\bar{\rho}_4^{(2)}$ over $\mathbb{Q}(\zeta_{12})$, plus exact $W_{\mathrm{GME}}$ expectations ($-\frac{1}{12}$, $\frac{35}{48}$), $p_* = \frac{4}{39}$, and purity bound $\frac{13}{18} < (\frac{11}{12})^2$; C5: exact NPT minor and GME separation at $b = 1/\sqrt{N}$ on $N \in \{4,6,8,10,12,20,100\}$. & Audits concrete finite instances with zero floating-point operations; universal all-even-$N$ statements are proved analytically (Theorems~\ref{thm:all_even_N} and~\ref{thm:all_even_N_gme}) and algebraically in Layer~4. \\
 \midrule
-Layer~2: $55$-digit numerical check & \texttt{hp\_check.py} (\texttt{mpmath}, $55$ dps, \texttt{HP\_ALL\_PASS}) & Decimal values in Tables~\ref{tab:all_even_N} and~\ref{tab:n4_summary}, full $16\times 16$ Hermitian PT spectra of $\rho_{\mathrm{mix},4}^{(3)}$ across all $7$ cuts, and $50$-digit plot curves in Figures~\ref{fig:phase_diagram} and~\ref{fig:rank3_profile}. & Independent numerical confirmation and decimal evaluation of irrational and eigenvalue entries; never used as a proof step. \\
+Layer~2: $55$-digit numerical check & \texttt{hp\_check.py} (\texttt{mpmath}, $55$ dps, \texttt{HP\_ALL\_PASS}) & Decimal values in Tables~\ref{tab:all_even_N} and~\ref{tab:n4_summary}, minimum $16\times 16$ Hermitian PT eigenvalues of $\rho_{\mathrm{mix},4}^{(3)}$ across all $7$ cuts, and $50$-digit plot curves in Figures~\ref{fig:phase_diagram} and~\ref{fig:rank3_profile}. & Independent working-precision numerical evaluation of irrational and eigenvalue entries; never used as a proof step. \\
 \midrule
-Layer~3: Adversarial test suite & \texttt{test\_certificates.py} (\texttt{pytest -v -W error}) & $9$ automated tests ($0$ warnings): $3$ positive verification checks (AST zero-float guard, all $5$ exact certificates, $55$-digit check) and $6$ adversarial negative controls ($b^2 > 1/N$ PSD failure, $W_4 > 4$ above $b^2 = \frac{1}{4}$, perturbed anti-state breaking Pauli cancellation, wrong-phase $\ket{z}$ breaking cancellation, exhaustive $8$-branch pigeonhole check, and white noise $p > \frac{4}{39}$ reversing $W_{\mathrm{GME}}$). & Confirms that certificates reject invalid states and parameter values rather than passing vacuously. \\
+Layer~3: Adversarial test suite & \texttt{test\_certificates.py} (\texttt{pytest -v -W error}) & $9$ automated tests ($0$ warnings): $3$ positive checks (AST guard, all $5$ exact certificates, $55$-digit check) and $6$ negative controls: ansatz PSD failure for $b^2 > 1/N$, $\Wwit > 4$ above $b^2 = \frac{1}{4}$, perturbed anti-state breaking cancellation, swapping $\omega \leftrightarrow \omega^2$ on the $V_3$ block of $\ket{z}$ breaking odd-$Y$ cancellation, exhaustive $8$-branch pigeonhole check, and $\Tr(W_{\mathrm{GME}}\rho_p) > 0$ for $p > \frac{4}{39}$ (testing witness sign, not physical biseparability). & Confirms that certificates reject invalid states and parameter values rather than passing vacuously; ansatz PSD failure for $N > 4$ tests only the displayed ansatz. \\
 \midrule
-Layer~4: Lean~4.36.0 formalization & \texttt{lean/EvenNAntistate/} (\texttt{Init}-only, \texttt{warningAsError}) & $18$ universal theorems over \texttt{Int}: cleared-denominator trace, irrep-$\mathbf{1}$ and irrep-$\mathbf{std}$ determinant factorizations and nonnegativity for all $N \ge 4$ and $0 \le \mathrm{num} \le \mathrm{den}$, irrep-$\mathbf{W}$ and diagonal positivity, critical spectral trace sum, NPT minor negativity, GME coherence separation, $W_4$ threshold equivalence, integer pigeonhole disjunction, exact SOS bounds~\eqref{eq:sos_cut4}, \eqref{eq:sos_cut1}, \eqref{eq:sos_cut12}, and $p_* = \frac{4}{39}$. & Standard Lean~4 axioms strictly $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ ($0$ \texttt{Classical.choice}, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}); formalizes the integer-scaled algebraic and combinatorial core, while Hilbert-space matrix reductions are proved analytically in Sections~\ref{sec:all_even_N} through~\ref{sec:n4_rank}. \\
+Layer~4: Lean~4.36.0 formalization & \texttt{lean/EvenNAntistate/} (\texttt{Init}-only, \texttt{warningAsError}) & $18$ universal theorems over \texttt{Int}: cleared-denominator trace, irrep-$\mathbf{1}$ and irrep-$\mathbf{std}$ determinant factorizations and nonnegativity ($N \ge 4$, $0 \le \mathrm{num} \le \mathrm{den}$), irrep-$\mathbf{W}$ and diagonal positivity (with $\mathrm{den} > 0$), critical spectral trace sum, strict NPT minor negativity ($0 < \mathrm{num} < N\cdot\mathrm{den}$), GME coherence separation, strict $\Wwit$ threshold ($\mathrm{den} < 4\,\mathrm{num} < 4\,\mathrm{den}$), integer pigeonhole disjunction, exact SOS bounds~\eqref{eq:sos_cut4}, \eqref{eq:sos_cut1}, \eqref{eq:sos_cut12}, and $p_* = \frac{4}{39}$. & Standard Lean~4 axioms strictly $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ ($0$ \texttt{Classical.choice}, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}); formalizes the integer-scaled algebraic and combinatorial core, while Hilbert-space matrix reductions are proved analytically in Sections~\ref{sec:all_even_N} through~\ref{sec:n4_rank}. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-In addition, \texttt{verify/check\_tex\_parity.py} parses the numerical cells of Tables~\ref{tab:all_even_N} and~\ref{tab:n4_summary} directly from \texttt{paper/main.tex} and verifies digit-for-digit agreement with the JSON outputs of Layers~1 and~2.
+In addition, \texttt{verify/check\_tex\_parity.py} parses the numerical cells of Tables~\ref{tab:all_even_N} and~\ref{tab:n4_summary} directly from \texttt{paper/main.tex}, verifies digit-for-digit agreement with the JSON outputs of Layers~1 and~2, and checks Layer~1 summary counts and typography guards.
 
 \section*{Acknowledgments}
 We thank the authors of~\cite{Tran2017} for formulating Conjecture~1 and providing a transparent analytical framework for full-body quantum correlations.
 
 \appendix
-\section{Self-Contained Reproducibility Protocol}
+\section{Reproducibility Protocol and Artifact Checksums}
 \label{app:repro}
 
 The companion repository (MIT license, publicly archived at the URL
-\url{https://github.com/lluiseriksson/even-n-antistate-resolution})
-reproduces all four verification layers, figures, and manuscript parity checks via the following commands from the repository root:
+\url{https://github.com/lluiseriksson/even-n-antistate-resolution}, release tag \texttt{v1.1.0})
+reproduces all four verification layers, figures, and table-cell parity checks via the following commands from the repository root (every step keeps the working directory at the repository root):
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
 \item \textbf{Layer~1 (zero-float exact certificates):}
 \begin{verbatim}
@@ -695,7 +698,7 @@ python verify/verify_zero_float.py
 \end{verbatim}
 Expected output: \texttt{AST\_AUDIT=(0, 0, 0)}, \texttt{CERT\_COUNT=5}, and \texttt{ALL\_CERTIFICATES\_VERIFIED}; writes \texttt{verify/certificates\_exact.json}.
 
-\item \textbf{Layer~2 ($55$-digit numerical verification):}
+\item \textbf{Layer~2 ($55$-digit working-precision numerical verification):}
 \begin{verbatim}
 python verify/hp_check.py
 \end{verbatim}
@@ -707,21 +710,36 @@ pytest -v -W error tests/test_certificates.py
 \end{verbatim}
 Expected outcome: \texttt{9 passed} with zero warnings.
 
-\item \textbf{Layer~4 (Lean~4.36.0 \texttt{Init}-only build and axiom audit):}
+\item \textbf{Layer~4 (Lean~4.36.0 \texttt{Init}-only build and axiom audit, executed in a subshell):}
 \begin{verbatim}
-cd lean
-lake clean && lake build
-lake env lean EvenNAntistate/AuditAxioms.lean
+(cd lean && lake clean && lake build \
+  && lake env lean EvenNAntistate/AuditAxioms.lean)
 \end{verbatim}
 Expected outcome: \texttt{Build completed successfully (11 jobs)}, with every one of the $18$ theorems in \texttt{AuditAxioms.lean} depending strictly on axioms within \texttt{[propext, Quot.sound]} (zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}).
 
-\item \textbf{Figures and \LaTeX\ parity check:}
+\item \textbf{Figures and \LaTeX\ table-cell parity check:}
 \begin{verbatim}
 python figures/make_figures.py
 python verify/check_tex_parity.py
 \end{verbatim}
-Expected outcome: regenerates Figures~\ref{fig:phase_diagram} and~\ref{fig:rank3_profile} in \texttt{figures/} at $50$-digit \texttt{mpmath} precision, then prints \texttt{TEX\_PARITY\_ALL\_PASS} after verifying every table cell in \texttt{paper/main.tex} against Layers~1 and~2.
+Expected outcome: regenerates Figures~\ref{fig:phase_diagram} and~\ref{fig:rank3_profile} in \texttt{figures/} at $50$-digit \texttt{mpmath} precision, then prints \texttt{TEX\_PARITY\_ALL\_PASS} after verifying all numerical cells of Tables~\ref{tab:all_even_N} and~\ref{tab:n4_summary} in \texttt{paper/main.tex} against Layers~1 and~2.
 \end{enumerate}
+
+For immutable provenance of the audited verification sources (release tag \texttt{v1.1.0}), their SHA-256 digests are:
+{\footnotesize
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \texttt{verify/verify\_zero\_float.py}\\
+\texttt{4e2311d311e4a5a8a48bb97c8e0ac70b11b14cb9ac3002b47d95689fed74870a}
+\item \texttt{verify/hp\_check.py}\\
+\texttt{7305d1945f527e388aced8c06c372c2ab58e3a134f2bc3e7932550c136f74ff5}
+\item \texttt{tests/test\_certificates.py}\\
+\texttt{c6c725744fc30ad26be6684fa470428596f046b004cfdbe432977ab641f79cd6}
+\item \texttt{lean/EvenNAntistate/AllEvenNAlgebra.lean}\\
+\texttt{e6efec890f737155eaf7786a65b598b1214f7f256f79884c7d945650489ad2f6}
+\item \texttt{lean/EvenNAntistate/N4ExactCertificates.lean}\\
+\texttt{94c1686fc6b59cafcbf3eec060f35df071d4bd1990976100c2dc12c9e382f022}
+\end{itemize}
+}
 
 \begin{thebibliography}{9}
 

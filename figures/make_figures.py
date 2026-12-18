@@ -21,8 +21,8 @@ def make_fig1(out_dir: str) -> None:
 
     ax1.axvspan(0.0, 0.25, color="#d8f0df", alpha=0.75, label=r"Anti-state exists ($0 < b^2 \leq 1/4$)")
     ax1.axvspan(0.25, 1.0, color="#fbe4e6", alpha=0.65, label=r"No anti-state ($1/4 < b^2 < 1$)")
-    ax1.plot(xf, yf, color="#1d3557", linewidth=2.2, label=r"$\langle\psi_4(b)|W_4|\psi_4(b)\rangle$")
-    ax1.axhline(4.0, color="#c1121f", linestyle="--", linewidth=1.6, label=r"Odd-parity floor $-\lambda_{\min}(W_4|_{\mathcal{H}_{\mathrm{odd}}}) = 4$")
+    ax1.plot(xf, yf, color="#1d3557", linewidth=2.2, label=r"$\langle\psi_4(b)|\mathcal{W}_4|\psi_4(b)\rangle$")
+    ax1.axhline(4.0, color="#c1121f", linestyle="--", linewidth=1.6, label=r"Odd-parity floor $-\lambda_{\min}(\mathcal{W}_4|_{\mathcal{H}_{\mathrm{odd}}}) = 4$")
     ax1.axvline(0.25, color="#2a9d8f", linestyle=":", linewidth=1.6)
     ax1.scatter([0.25, 0.75], [4.0, 6.0], color=["#2a9d8f", "#c1121f"], zorder=5, s=46)
     ax1.annotate(
@@ -32,7 +32,7 @@ def make_fig1(out_dir: str) -> None:
         bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#2a9d8f", alpha=0.9),
     )
     ax1.annotate(
-        r"$|W_4\rangle$ ($b^2 = 3/4$, val $= 6$)",
+        r"$|\mathcal{W}_4\rangle$ ($b^2 = 3/4$, val $= 6$)",
         xy=(0.75, 6.0), xytext=(0.39, 6.26),
         fontsize=8.5, arrowprops=dict(arrowstyle="->", color="#c1121f", lw=1.1),
         bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#c1121f", alpha=0.9),
@@ -40,7 +40,7 @@ def make_fig1(out_dir: str) -> None:
     ax1.set_xlim(0.0, 1.0)
     ax1.set_ylim(0.0, 6.85)
     ax1.set_xlabel(r"Entanglement weight $b^2$", fontsize=10)
-    ax1.set_ylabel(r"Witness expectation $\langle\psi_4(b)|W_4|\psi_4(b)\rangle$", fontsize=10)
+    ax1.set_ylabel(r"Witness expectation $\langle\psi_4(b)|\mathcal{W}_4|\psi_4(b)\rangle$", fontsize=10)
     ax1.set_title(r"(a) Exact $N=4$ Phase Boundary via $W_4$", fontsize=10.5, fontweight="bold")
     ax1.legend(loc="lower right", fontsize=7.6, frameon=True, framealpha=0.92)
     ax1.grid(True, linestyle=":", alpha=0.45)
