@@ -50,8 +50,12 @@ jobs:
               assert "sorryAx" not in ln, f"sorryAx in: {ln}"
               assert "Lean.ofReduceBool" not in ln, f"ofReduceBool in: {ln}"
               assert "[propext, Quot.sound]" in ln, f"Unexpected axioms in: {ln}"
+          import re
           for lf in Path("EvenNAntistate").glob("*.lean"):
               s = lf.read_text(encoding="utf-8")
-              assert "sorry" not in s and "admit" not in s and "native_decide" not in s
+              s_code = re.sub(r"/-.*?-/", "", s, flags=re.S)
+              s_code = re.sub(r"--.*", "", s_code)
+              for tok in ("sorry", "admit", "native_decide"):
+                  assert not re.search(rf"\b{tok}\b", s_code), f"Forbidden {tok} in {lf}"
           print("LEAN_AXIOM_AUDIT_PASS")
           PY
