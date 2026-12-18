@@ -1,0 +1,20 @@
+import EvenNAntistate
+
+#print axioms EvenNAntistate.trace_identity_scaled
+#print axioms EvenNAntistate.irrep1_det_identity
+#print axioms EvenNAntistate.irrep1_det_nonneg
+#print axioms EvenNAntistate.irrep_std_det_identity
+#print axioms EvenNAntistate.std_quadratic_gap_pos
+#print axioms EvenNAntistate.irrep_std_det_nonneg
+#print axioms EvenNAntistate.irrep_W_pos
+#print axioms EvenNAntistate.std_diagonals_pos
+#print axioms EvenNAntistate.critical_eigenvalue_sum_identity
+#print axioms EvenNAntistate.npt_minor_det_neg
+#print axioms EvenNAntistate.gme_coherence_separation
+#print axioms EvenNAntistate.w4_witness_excess_identity
+#print axioms EvenNAntistate.w4_witness_strict_above_quarter
+#print axioms EvenNAntistate.n4_pure_antistate_pigeonhole
+#print axioms EvenNAntistate.cut4_det_sos
+#print axioms EvenNAntistate.cut1_det_sos
+#print axioms EvenNAntistate.cut12_purity_and_bound
+#print axioms EvenNAntistate.gme_white_noise_threshold

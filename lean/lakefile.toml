@@ -1,0 +1,12 @@
+name = "EvenNAntistate"
+version = "0.1.0"
+defaultTargets = ["EvenNAntistate", "AuditAxioms"]
+
+[[lean_lib]]
+name = "EvenNAntistate"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "AuditAxioms"
+roots = ["EvenNAntistate.AuditAxioms"]
+leanOptions = { warningAsError = true }

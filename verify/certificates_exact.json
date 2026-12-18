@@ -1,0 +1,89 @@
+{
+  "ast_audit": [
+    0,
+    0,
+    0
+  ],
+  "certificates": [
+    {
+      "N_values_checked": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        20,
+        50,
+        100
+      ],
+      "certificate": "C1_all_even_N_irrep_positivity",
+      "status": "PASS",
+      "u_grid": [
+        "0",
+        "1/4",
+        "1/2",
+        "3/4",
+        "1"
+      ]
+    },
+    {
+      "certificate": "C2_exact_full_pauli_cancellation_and_psd",
+      "results": {
+        "N=4": {
+          "exact_rank": 3,
+          "nonzero_psi_paulis": 13,
+          "psd_verified": true,
+          "support_dim": 6,
+          "total_pauli_strings": 81
+        },
+        "N=6": {
+          "exact_rank": 10,
+          "nonzero_psi_paulis": 31,
+          "psd_verified": true,
+          "support_dim": 15,
+          "total_pauli_strings": 729
+        },
+        "N=8": {
+          "exact_rank": 21,
+          "nonzero_psi_paulis": 57,
+          "psd_verified": true,
+          "support_dim": 28,
+          "total_pauli_strings": 6561
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "certificate": "C3_n4_dual_witness_W4",
+      "exp_at_b2_1_4": "4",
+      "exp_at_b2_3_4_W4": "6",
+      "lmin_odd": "-4",
+      "odd_char_poly": "(lam + 4)^5 * (lam - 4) * (lam - 8)^2",
+      "pauli_term_count": 14,
+      "status": "PASS"
+    },
+    {
+      "Tr_WGME_rho_mix": "-1/12",
+      "Tr_WGME_white_noise": "35/48",
+      "certificate": "C4_n4_rank2_antistate_and_rank3_gme",
+      "cut_12_34_purity_bound": "13/18",
+      "pauli_strings_verified_over_Q_zeta12": 81,
+      "status": "PASS",
+      "white_noise_threshold_p_star": "4/39"
+    },
+    {
+      "certificate": "C5_all_even_N_npt_minor_and_gme",
+      "checked_N": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        20,
+        100
+      ],
+      "status": "PASS"
+    }
+  ]
+}
